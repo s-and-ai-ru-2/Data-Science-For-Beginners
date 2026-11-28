@@ -203,3 +203,19 @@ This first lesson has given you some information about how to use Matplotlib to 
 ## Assignment
 
 [Lines, Scatters, and Bars](assignment.md)
+
+## Applied example (R39-T046)
+
+[Category summary: labels, counts and total](applied-labs/r39-t046/README.md)
+checks that a chart's labels, counts and total come from the same rows. It uses
+only the Python standard library, with no plotting and no real dataset, and its
+consistency check cannot detect counts swapped between labels.
+
+From the repository root:
+
+```bash
+python3 3-Data-Visualization/09-visualization-quantities/applied-labs/r39-t046/example.py
+```
+
+Fixture: rows `A, A, B, C, C, C`. Expected: counts `A=2, B=1, C=3` with total
+`6`; filtered to `A` and `B`, the total is `3`.
