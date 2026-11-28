@@ -219,3 +219,25 @@ Review what you've just learned with the Post-Lecture Quiz above!
 ## Assignment
 
 [Market Research](assignment.md)
+
+## Applied Lab (R39-T057): Chart-Data Consistency Worked Example (SIMULATION / MOCK)
+
+See the bounded local example in [applied-labs/r39-t057/README.md](./applied-labs/r39-t057/README.md) ([example.py](./applied-labs/r39-t057/example.py) and [test_example.py](./applied-labs/r39-t057/test_example.py)).
+
+> **SIMULATION / MOCK:** All category rows and counts below are fictional local fixtures running with the Python 3 standard library only. No real database, cloud service, hardware device, or trained model is used or claimed.
+
+- **Scope and limitations:** Automated checks verify only in-memory structural consistency (labels match counted categories, counts sum to the total, and total matches the same active row slice). Real-world concerns like dirty records, multi-table joins, chart layout, and avoiding cherry-picking require human judgment.
+- **Worked input-to-output explanation:**
+  1. Start with the local fixture `rows = ["A", "A", "B", "C", "C", "C"]` → grouping counts gives `A=2`, `B=1`, `C=3`, so `labels=["A", "B", "C"]`, `counts=[2, 1, 3]`, and `total=6` (`2 + 1 + 3 == 6`, matching all 6 rows).
+  2. Apply the category filter `["A", "B"]` → only `["A", "A", "B"]` remain, giving `labels=["A", "B"]`, `counts=[2, 1]`, and `total=3` (`2 + 1 == 3`, matching the 3 filtered rows instead of keeping a stale total of `6`).
+- **Exact run commands (from repository root):**
+  - Run example: `python3 4-Data-Science-Lifecycle/16-communication/applied-labs/r39-t057/example.py`
+  - Run regression tests: `python3 -m unittest discover -s 4-Data-Science-Lifecycle/16-communication/applied-labs/r39-t057 -p "test_*.py" -v`
+- **Fixture (SIMULATION / MOCK):** `SAMPLE_ROWS = ["A", "A", "B", "C", "C", "C"]`, `SAMPLE_FILTER = ["A", "B"]`.
+- **Expected output (`example.py`):**
+
+```text
+SIMULATION / MOCK: Worked Chart-Data Consistency Example
+Unfiltered rows ['A', 'A', 'B', 'C', 'C', 'C'] -> labels=['A', 'B', 'C'], counts=[2, 1, 3], by_category={'A': 2, 'B': 1, 'C': 3}, total=6, consistent=True
+Filtered to ['A', 'B'] -> labels=['A', 'B'], counts=[2, 1], by_category={'A': 2, 'B': 1}, total=3, consistent=True
+```
