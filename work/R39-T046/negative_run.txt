@@ -1,0 +1,33 @@
+$ python3 work/R39-T046/negative_check.py
+Changed in temp copy: EXPECTED_TOTAL = 6 -> EXPECTED_TOTAL = 7
+......F..
+======================================================================
+FAIL: test_fixture (test_example.SummarizeTests.test_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/tk/6fgn16_n7f1b2gz1zsx7fjyc0000gn/T/tmpej1_gloo/test_example.py", line 13, in test_fixture
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        summarize(FIXTURE),
+        ^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        },
+        ^^
+    )
+    ^
+AssertionError: {'labels': ['A', 'B', 'C'], 'counts': [2, 1, 3], 'total': 6} != {'labels': ['A', 'B', 'C'], 'counts': [2, 1, 3], 'total': 7}
+- {'counts': [2, 1, 3], 'labels': ['A', 'B', 'C'], 'total': 6}
+?                                                           ^
+
++ {'counts': [2, 1, 3], 'labels': ['A', 'B', 'C'], 'total': 7}
+?                                                           ^
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+FAILED (failures=1)
+
+unittest exit code: 1
+PASS: the deliberately wrong result made the tests fail.
+negative_check.py exit code: 0

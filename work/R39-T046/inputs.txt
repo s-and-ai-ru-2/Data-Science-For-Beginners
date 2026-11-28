@@ -1,0 +1,14 @@
+Fixture rows: A, A, B, C, C, C
+Filter used:  include = {A, B}
+
+Boundary inputs:
+  empty rows:             rows = []
+  filter matches nothing: fixture rows, include = {Z}
+  empty filter:           fixture rows, include = {}
+  single row:             rows = [A]
+
+Failure inputs:
+  invalid label:       rows = [A, None]
+  string as filter:    fixture rows, include = "AB"
+  tampered total:      total changed from 6 to 7
+  misaligned counts:   counts changed to [3, 3] for labels [A, B, C]
