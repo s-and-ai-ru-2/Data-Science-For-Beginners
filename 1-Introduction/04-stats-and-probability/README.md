@@ -261,3 +261,16 @@ Probability and statistics is such a broad topic that it deserves its own course
 ## Credits
 
 This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)
+
+## Applied Lab: Histogram Boundary Accounting (R39-T058)
+
+> **SIMULATION / MOCK:** This applied example uses small synthetic number lists and Python's standard library only. It makes no claim about real-world model accuracy, real hardware, or cloud behavior.
+
+See [applied-labs/r39-t058/README.md](applied-labs/r39-t058/README.md) and [applied-labs/r39-t058/example.py](applied-labs/r39-t058/example.py) for the full code, tests, and limitations.
+
+- **Worked explanation:** Given bin edges `[0, 10, 20]`, the first bin is half-open `[0, 10)` and the final bin is right-inclusive `[10, 20]`. For values `[0, 9, 10, 20]`, `0` and `9` fall in `[0, 10)` while `10` and `20` fall in `[10, 20]`, giving counts `[2, 2]` and `0` outside values (`sum(counts) + outside == total`). Values below `0` or above `20` (such as `-1` and `21`) are reported separately.
+- **Exact run commands:**
+  - `python3 1-Introduction/04-stats-and-probability/applied-labs/r39-t058/example.py`
+  - `python3 -m unittest discover -s 1-Introduction/04-stats-and-probability/applied-labs/r39-t058 -p "test_*.py" -v`
+- **Fixture & expected output:** `edges = [0, 10, 20]`, `values = [0, 9, 10, 20]` -> `counts = [2, 2]`, `below = []`, `above = []`.
+- **Three-configuration comparison (on `[0, 3, 9, 10, 14, 20, -2, 25]`):** Coarse (`2` bins -> counts `[3, 3]`, `21` comparisons), Medium (`4` bins -> counts `[2, 1, 2, 1]`, `28` comparisons), and Fine (`10` bins -> counts `[1, 1, 0, 0, 1, 1, 0, 1, 0, 1]`, `46` comparisons). All three match expected counts (`correct = True`); finer bins give more detail at the cost of more boundary comparisons, with no claim about real-world model accuracy.

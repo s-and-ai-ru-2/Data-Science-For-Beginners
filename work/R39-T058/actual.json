@@ -1,0 +1,85 @@
+{
+  "worked_fixture": {
+    "edges": [
+      0,
+      10,
+      20
+    ],
+    "counts": [
+      2,
+      2
+    ],
+    "below": [],
+    "above": [],
+    "outside_count": 0,
+    "total_values": 4,
+    "comparisons": 12,
+    "accounting_ok": true
+  },
+  "outside_fixture": {
+    "edges": [
+      0,
+      10,
+      20
+    ],
+    "counts": [
+      2,
+      2
+    ],
+    "below": [
+      -1
+    ],
+    "above": [
+      21
+    ],
+    "outside_count": 2,
+    "total_values": 6,
+    "comparisons": 15,
+    "accounting_ok": true
+  },
+  "three_config_comparison": [
+    {
+      "name": "Coarse (2 bins)",
+      "num_bins": 2,
+      "counts": [
+        3,
+        3
+      ],
+      "outside_count": 2,
+      "comparisons": 21,
+      "correct": true
+    },
+    {
+      "name": "Medium (4 bins)",
+      "num_bins": 4,
+      "counts": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "outside_count": 2,
+      "comparisons": 28,
+      "correct": true
+    },
+    {
+      "name": "Fine (10 bins)",
+      "num_bins": 10,
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "outside_count": 2,
+      "comparisons": 46,
+      "correct": true
+    }
+  ]
+}
