@@ -1,0 +1,5 @@
+# Lesson Notes: R39-T058 (Histogram Boundary Accounting)
+
+1. **Bin edges and inclusion rules:** The lesson introduces intervals using half-open notation `[t1, t2)` (left-inclusive, right-exclusive) for continuous probabilities and defines a histogram as counting how many samples fall into each bin along the X-axis.
+2. **Total counts:** In the lesson, histogram counts reflect how sample values partition across bins, and using more samples and bins approximates the underlying distribution, though the lesson text does not explicitly specify edge-tie rules (such as making the final bin right-inclusive `[a, b]`) or how to account for out-of-range values.
+3. **Where the simplified local example stops being realistic:** Our local experiment uses small, fixed Python lists and pre-chosen bin edges to verify exact boundary accounting (`sum(counts) + outside == total`) and comparison counts; it does not handle floating-point precision edge cases, NaN/missing values, automatic bin-width selection, or real-world predictive model accuracy.
