@@ -1,0 +1,26 @@
+[
+  {
+    "name": "banking_fraud_pii_access",
+    "lesson_section": "Data Science + Industry",
+    "asset": "banking_fraud_feature_store",
+    "threat": "unauthorized_pii_access",
+    "control": "role_based_access_control",
+    "residual_risk": "Low: compromised service tokens could still read allowed rows; mitigate with short token expiry and audit alerts."
+  },
+  {
+    "name": "research_dataset_missing_asset",
+    "lesson_section": "Data Science + Research",
+    "asset": "",
+    "threat": "training_data_poisoning",
+    "control": "dataset_checksum_verification",
+    "residual_risk": "Medium: checksums detect edits after collection, not pre-existing subgroup bias in the source data."
+  },
+  {
+    "name": "sustainability_api_mismatched_control",
+    "lesson_section": "Data Science + Sustainability",
+    "asset": "planetary_api_query_gateway",
+    "threat": "api_denial_of_service",
+    "control": "dataset_checksum_verification",
+    "residual_risk": "High: file checksums do not stop automated traffic floods from exhausting the API gateway."
+  }
+]

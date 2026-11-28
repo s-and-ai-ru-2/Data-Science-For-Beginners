@@ -1,0 +1,20 @@
+[
+  {
+    "name": "banking_fraud_pii_access",
+    "lesson_section": "Data Science + Industry",
+    "baseline": "pass",
+    "refactored": "pass"
+  },
+  {
+    "name": "research_dataset_missing_asset",
+    "lesson_section": "Data Science + Research",
+    "baseline": "fail",
+    "refactored": "fail"
+  },
+  {
+    "name": "sustainability_api_mismatched_control",
+    "lesson_section": "Data Science + Sustainability",
+    "baseline": "review",
+    "refactored": "review"
+  }
+]

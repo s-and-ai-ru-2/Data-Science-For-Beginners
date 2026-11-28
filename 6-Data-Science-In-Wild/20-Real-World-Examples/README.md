@@ -143,3 +143,26 @@ Want to explore more use cases? Here are a few relevant articles:
 ## Assignment
 
 [Explore A Planetary Computer Dataset](assignment.md)
+
+## Applied Lab (R39-T056): Security-Scenario Rubric Checker (SIMULATION / MOCK)
+
+See the bounded local example in [applied-labs/r39-t056/README.md](./applied-labs/r39-t056/README.md) ([example.py](./applied-labs/r39-t056/example.py) and [test_example.py](./applied-labs/r39-t056/test_example.py)).
+
+> **SIMULATION / MOCK:** All scenarios, threats, and controls below are fictional local fixtures running with the Python 3 standard library only. No real cloud service, hardware device, network call, or trained model is used or claimed.
+
+- **Scope and limitations:** Automated checks verify only structural completeness (`asset`, `threat`, `control`, `residual_risk`) and whether `control` appears in a static `THREAT_CONTROLS` lookup table. A human reviewer must judge whether the `residual_risk` explanation is technically sound.
+- **Exact run commands (from repository root):**
+  - Run example: `python3 6-Data-Science-In-Wild/20-Real-World-Examples/applied-labs/r39-t056/example.py`
+  - Run tests: `python3 -m unittest discover -s 6-Data-Science-In-Wild/20-Real-World-Examples/applied-labs/r39-t056 -p "test_*.py"`
+- **Fixtures (SIMULATION / MOCK):**
+  1. `banking_fraud_pii_access` (tied to **Data Science + Industry**): `asset="banking_fraud_feature_store"`, `threat="unauthorized_pii_access"`, `control="role_based_access_control"`, non-empty `residual_risk` → `"pass"`.
+  2. `research_dataset_missing_asset` (tied to **Data Science + Research**): `asset=""` (missing), `threat="training_data_poisoning"`, `control="dataset_checksum_verification"`, non-empty `residual_risk` → `"fail"`.
+  3. `sustainability_api_mismatched_control` (tied to **Data Science + Sustainability**): `asset="planetary_api_query_gateway"`, `threat="api_denial_of_service"`, `control="dataset_checksum_verification"` (unrelated to threat), non-empty `residual_risk` → `"review"`.
+- **Expected output (`example.py`):**
+
+```text
+SIMULATION / MOCK: Security-Scenario Structural Rubric Checker
+- banking_fraud_pii_access (Data Science + Industry): baseline=pass, refactored=pass
+- research_dataset_missing_asset (Data Science + Research): baseline=fail, refactored=fail
+- sustainability_api_mismatched_control (Data Science + Sustainability): baseline=review, refactored=review
+```
