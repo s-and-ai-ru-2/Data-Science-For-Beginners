@@ -1,0 +1,13 @@
+=== example.py ===
+SIMULATION / MOCK: Security-Scenario Structural Rubric Checker
+- banking_fraud_pii_access (Data Science + Industry): baseline=pass, refactored=pass
+- research_dataset_missing_asset (Data Science + Research): baseline=fail, refactored=fail
+- sustainability_api_mismatched_control (Data Science + Sustainability): baseline=review, refactored=review
+=== unittest ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+=== check_results.py ===
+CHECK PASSED: expected == actual
