@@ -166,3 +166,21 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 ## Assignment
 
 [Build your own custom visualization](assignment.md)
+
+## Applied Lab: Chart-Data Consistency (R39-T059)
+
+> **SIMULATION / MOCK:** This applied example uses small synthetic Python lists and standard-library checks only. It makes no claim about real-world model accuracy, real hardware, or cloud behavior.
+
+See [applied-labs/r39-t059/README.md](applied-labs/r39-t059/README.md) and [applied-labs/r39-t059/example.py](applied-labs/r39-t059/example.py) for the full code, tests, and limitations.
+
+- **Worked explanation:** `build_category_summary` groups rows by category label, supports filtering to selected categories, and verifies via `verify_chart_consistency` that labels, counts, and the displayed total are all computed from the exact same data slice.
+- **Exact run commands:**
+  - `python3 3-Data-Visualization/13-meaningful-visualizations/applied-labs/r39-t059/example.py`
+  - `python3 -m unittest discover -s 3-Data-Visualization/13-meaningful-visualizations/applied-labs/r39-t059 -p "test_*.py" -v`
+- **Fixture & expected output:**
+  - `rows = ["A", "A", "B", "C", "C", "C"]` -> `A=2, B=1, C=3, total=6`
+  - Filtered to `["A", "B"]` -> `A=2, B=1, total=3`
+- **Three applied questions (each backed by an executable check in `example.py` and `test_example.py`):**
+  1. **Predict an output:** Rows `["A", "B", "B", "C"]` filtered to `["B", "C"]` yield `B=2, C=1, total=3` (filtering drops `"A"` before counting and totaling).
+  2. **Diagnose a failure:** Showing `A=2, B=1` with `total=6` after filtering to `["A", "B"]` fails consistency checking because `displayed_total` (`6`) is stale from the unfiltered data while the bars sum to `3`.
+  3. **Choose a boundary policy:** Missing or blank row labels (`None` or `""`) are rejected with `ValueError` instead of grouped under `"other"`, forcing data cleaning before plotting rather than hiding errors.

@@ -1,0 +1,48 @@
+=== example.py ===
+=== SIMULATION / MOCK: Chart-Data Consistency Summary ===
+
+1) Full Fixture:
+   Rows:          ['A', 'A', 'B', 'C', 'C', 'C']
+   Labels:        ['A', 'B', 'C']
+   Counts:        [2, 1, 3]
+   Summary map:   {'A': 2, 'B': 1, 'C': 3}
+   Total:         6
+   Consistent:    True
+
+2) Filtered Fixture (A/B):
+   Filter:        ['A', 'B']
+   Labels:        ['A', 'B']
+   Counts:        [2, 1]
+   Total:         3
+   Consistent:    True
+
+3) Applied Questions & Executable Checks:
+   Q1: What is the summary for rows ['A', 'B', 'B', 'C'] filtered to ['B', 'C']?
+       Answer:    labels=['B', 'C'], counts=[2, 1] (B=2, C=1), total=3.
+       Rationale: Filtering removes 'A' and keeps ['B', 'B', 'C'], so counts are 2 and 1 and the total is computed from the filtered slice (3).
+       Check OK:  True
+   Q2: A chart filters ['A','A','B','C','C','C'] to ['A','B'], shows A=2 and B=1, but still displays total=6. What failed?
+       Answer:    The displayed_total (6) is stale from the unfiltered data, while labels/counts come from the filtered slice (sum=3).
+       Rationale: Keeping an old aggregate total next to filtered bars misleads readers; labels, counts, and total must all be calculated from the same slice.
+       Check OK:  True
+   Q3: What should happen when a row has a missing or blank label (None or '')?
+       Answer:    Policy: reject with ValueError instead of grouping under 'other'.
+       Rationale: Missing labels signal uncleaned data. Silently relabeling them as 'other' hides data errors and distorts chart proportions, whereas failing fast ensures data is cleaned before visualization.
+       Check OK:  True
+
+=== unittest ===
+test_deliberate_wrong_result_fails_assertion (test_example.TestChartDataConsistency.test_deliberate_wrong_result_fails_assertion) ... ok
+test_empty_rows_boundary_returns_zero_total (test_example.TestChartDataConsistency.test_empty_rows_boundary_returns_zero_total) ... ok
+test_exact_filtered_fixture_regression (test_example.TestChartDataConsistency.test_exact_filtered_fixture_regression) ... ok
+test_exact_worked_fixture_regression (test_example.TestChartDataConsistency.test_exact_worked_fixture_regression) ... ok
+test_missing_or_blank_label_raises_value_error (test_example.TestChartDataConsistency.test_missing_or_blank_label_raises_value_error) ... ok
+test_q1_predict_output_executable_check (test_example.TestChartDataConsistency.test_q1_predict_output_executable_check) ... ok
+test_q2_diagnose_failure_executable_check (test_example.TestChartDataConsistency.test_q2_diagnose_failure_executable_check) ... ok
+test_q3_boundary_policy_executable_check (test_example.TestChartDataConsistency.test_q3_boundary_policy_executable_check) ... ok
+test_unknown_or_empty_filter_raises_value_error (test_example.TestChartDataConsistency.test_unknown_or_empty_filter_raises_value_error) ... ok
+test_verify_chart_consistency_catches_label_and_count_mismatch (test_example.TestChartDataConsistency.test_verify_chart_consistency_catches_label_and_count_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
