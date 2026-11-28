@@ -203,3 +203,27 @@ This first lesson has given you some information about how to use Matplotlib to 
 ## Assignment
 
 [Lines, Scatters, and Bars](assignment.md)
+
+## Applied Lab: Minimal Chart-Data Consistency Example (R39-T060)
+
+> **SIMULATION / MOCK:** This applied example uses small synthetic Python lists and standard-library checks only. It makes no claim about real-world model accuracy, real hardware, or cloud behavior.
+
+See [applied-labs/r39-t060/README.md](applied-labs/r39-t060/README.md) and [applied-labs/r39-t060/example.py](applied-labs/r39-t060/example.py) for the minimal runnable code, tests, and limitations.
+
+- **Worked explanation:** `summarize_categories` filters `rows` (if `selected_categories` is given), groups items by category into sorted `labels` and `counts`, computes `total`, and checks via `verify_chart_consistency` that labels, counts, and total all match the same data slice.
+- **Exact run commands:**
+  - `python3 3-Data-Visualization/09-visualization-quantities/applied-labs/r39-t060/example.py`
+  - `python3 -m unittest discover -s 3-Data-Visualization/09-visualization-quantities/applied-labs/r39-t060 -p "test_*.py" -v`
+- **Fixture & expected output:**
+  - `rows = ["A", "A", "B", "C", "C", "C"]` -> `labels = ["A", "B", "C"]`, `counts = [2, 1, 3]` (`A=2, B=1, C=3`), `total = 6`, `consistent = True`
+  - Filtered to `["A", "B"]` -> `labels = ["A", "B"]`, `counts = [2, 1]`, `total = 3`, `consistent = True`
+- **Public input / output to lesson concept:**
+
+| Name | Role | Lesson Concept Connection |
+|---|---|---|
+| `rows` | Input | Raw ungrouped records (like rows in `birds.csv`) before counting quantities. |
+| `selected_categories` | Input | Filtering records to chosen categories before plotting, as shown in the lesson. |
+| `labels` | Output | Category names displayed along the bar-chart axis. |
+| `counts` | Output | Grouped quantity values (bar lengths) matching each category label. |
+| `total` | Output | Aggregate quantity summed across the active filtered slice. |
+| `consistent` | Output | Honest-chart verification that labels, counts, and total come from the same slice. |
