@@ -1,0 +1,35 @@
+$ python3 work/R39-T050/negative_check.py
+Mutation: Q1 expected_answer FLAG -> PASS (temp copy only)
+Command: -m unittest discover -s 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t050 -p test_*.py
+F.......................F...
+======================================================================
+FAIL: test_computed_answer_equals_expected_answer (test_example.AppliedQuestionTests.test_computed_answer_equals_expected_answer) (question='Q1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/tk/6fgn16_n7f1b2gz1zsx7fjyc0000gn/T/tmpr6vbg0h3/5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t050/test_example.py", line 191, in test_computed_answer_equals_expected_answer
+    self.assertEqual(question["check"](),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                     question["expected_answer"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FLAG' != 'PASS'
+- FLAG
++ PASS
+
+
+======================================================================
+FAIL: test_lab_readme_expected_output_matches_real_output (test_example.RegressionTests.test_lab_readme_expected_output_matches_real_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/tk/6fgn16_n7f1b2gz1zsx7fjyc0000gn/T/tmpr6vbg0h3/5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t050/test_example.py", line 218, in test_lab_readme_expected_output_matches_real_output
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.014s
+
+FAILED (failures=2)
+
+unittest exit code: 1
+negative check: OK (wrong expected answer made the tests fail)
+negative_check.py exit code: 0

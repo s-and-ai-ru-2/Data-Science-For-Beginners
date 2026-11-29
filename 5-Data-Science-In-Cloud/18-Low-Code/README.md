@@ -337,3 +337,29 @@ You can go further into Low code/No code AutoML by reading this [documentation](
 ## Assignment
 
 [Low code/No code Data Science project on Azure ML](assignment.md)
+
+## Applied example (R39-T050)
+
+[Security-scenario rubric (applied example)](applied-labs/r39-t050/README.md)
+encodes three **FICTIONAL** scenarios, each tied to a section of this
+lesson (`2.3 Loading the Dataset`, `3.1 Model deployment` and
+`3.2 Endpoint consumption`). Each scenario has asset, threat, control and
+residual-risk fields. A small checker returns PASS for a complete answer,
+FAIL when a field such as the asset is missing, and FLAG (human review)
+when the control is not listed for the threat. Three applied questions
+(predict, diagnose, boundary policy) each have an executable check.
+
+Scope and limits: Python 3 standard library only, with local fixtures. No
+Azure or other cloud service is used, and cloud behaviour is SIMULATED
+(described only). The checker verifies structure only; people judge the
+explanations. It is not a real security assessment and makes no claim about
+cloud service behaviour or model performance.
+
+Run from the repository root:
+
+```bash
+python3 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t050/example.py
+```
+
+Expected rubric demo verdicts: `PASS`, `FAIL`, `FLAG`. Expected applied
+answers: Q1 `FLAG`, Q2 `asset`, Q3 `('FAIL', 'PASS', 'FLAG')`.

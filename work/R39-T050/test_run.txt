@@ -1,0 +1,35 @@
+$ python3 -m unittest discover -s 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t050 -p "test_*.py"
+test_computed_answer_equals_expected_answer (test_example.AppliedQuestionTests.test_computed_answer_equals_expected_answer) ... ok
+test_each_question_has_rationale (test_example.AppliedQuestionTests.test_each_question_has_rationale) ... ok
+test_q1_value (test_example.AppliedQuestionTests.test_q1_value) ... ok
+test_q2_value (test_example.AppliedQuestionTests.test_q2_value) ... ok
+test_q3_value (test_example.AppliedQuestionTests.test_q3_value) ... ok
+test_three_questions_with_expected_kinds (test_example.AppliedQuestionTests.test_three_questions_with_expected_kinds) ... ok
+test_case_and_padding_are_ignored (test_example.BoundaryTests.test_case_and_padding_are_ignored) ... ok
+test_extra_keys_are_ignored (test_example.BoundaryTests.test_extra_keys_are_ignored) ... ok
+test_input_is_not_modified (test_example.BoundaryTests.test_input_is_not_modified) ... ok
+test_non_dict_input_raises_type_error (test_example.BoundaryTests.test_non_dict_input_raises_type_error) ... ok
+test_whitespace_only_control_fails (test_example.BoundaryTests.test_whitespace_only_control_fails) ... ok
+test_blank_asset_fails (test_example.FailureTests.test_blank_asset_fails) ... ok
+test_each_required_field_is_required (test_example.FailureTests.test_each_required_field_is_required) ... ok
+test_missing_asset_fails_and_mentions_asset (test_example.FailureTests.test_missing_asset_fails_and_mentions_asset) ... ok
+test_non_string_value_counts_as_blank (test_example.FailureTests.test_non_string_value_counts_as_blank) ... ok
+test_mismatched_control_is_flagged_for_human_review (test_example.FlagTests.test_mismatched_control_is_flagged_for_human_review) ... ok
+test_unknown_threat_is_flagged (test_example.FlagTests.test_unknown_threat_is_flagged) ... ok
+test_every_lesson_section_is_a_real_heading (test_example.LessonLinkTests.test_every_lesson_section_is_a_real_heading) ... ok
+test_lab_readme_shows_command (test_example.LessonLinkTests.test_lab_readme_shows_command) ... ok
+test_lesson_readme_answers_match_example (test_example.LessonLinkTests.test_lesson_readme_answers_match_example) ... ok
+test_lesson_readme_links_to_lab_and_shows_command (test_example.LessonLinkTests.test_lesson_readme_links_to_lab_and_shows_command) ... ok
+test_all_three_scenarios_pass (test_example.NormalTests.test_all_three_scenarios_pass) ... ok
+test_complete_scenario_passes_without_reasons (test_example.NormalTests.test_complete_scenario_passes_without_reasons) ... ok
+test_scenarios_are_labelled_fictional (test_example.NormalTests.test_scenarios_are_labelled_fictional) ... ok
+test_lab_readme_expected_output_matches_real_output (test_example.RegressionTests.test_lab_readme_expected_output_matches_real_output) ... ok
+test_demo_does_not_change_original (test_example.RubricDemoTests.test_demo_does_not_change_original) ... ok
+test_demo_verdicts_in_order (test_example.RubricDemoTests.test_demo_verdicts_in_order) ... ok
+test_different_explanation_text_gives_same_verdict (test_example.StructureOnlyTests.test_different_explanation_text_gives_same_verdict) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.013s
+
+OK
+exit code: 0
