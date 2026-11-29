@@ -1,0 +1,44 @@
+R39-T050 security-scenario rubric
+All scenarios are FICTIONAL; cloud behaviour is SIMULATED (described only).
+
+Scenarios
+1. [PASS] FICTIONAL: patient CSV uploaded to the workspace
+   lesson section: 2.3 Loading the Dataset
+   asset: heart-failure patient records (CSV dataset)
+   threat: data exposure | control: access control
+   residual risk: a workspace member with read access can still export the data (SIMULATED, described only)
+2. [PASS] FICTIONAL: model endpoint deployed by Riverbend Clinic
+   lesson section: 3.1 Model deployment
+   asset: deployed heart-failure prediction endpoint
+   threat: unauthenticated access | control: enable authentication
+   residual risk: a holder of a valid key can still send requests (SIMULATED, described only)
+3. [PASS] FICTIONAL: api_key pasted into a shared consume script
+   lesson section: 3.2 Endpoint consumption
+   asset: endpoint primary key (api_key)
+   threat: credential leak | control: secret store
+   residual risk: the key is exposed in memory while the script runs (SIMULATED, described only)
+
+Rubric demo
+- complete scenario: PASS
+- asset removed: FAIL
+    reason: missing or blank field: asset
+- mismatched control: FLAG
+    reason: control 'key rotation' is not listed for threat 'data exposure': needs human review
+
+Applied questions
+Q1 (predict): What status does check_scenario return for the '3.1 Model deployment' scenario if its control is changed to 'key rotation'?
+   expected: FLAG
+   computed: FLAG
+   rationale: All fields are filled, so it cannot FAIL. 'key rotation' is allowed only for 'credential leak', not for 'unauthenticated access', so the control does not match the threat and a human must review it.
+   check: OK
+Q2 (diagnose): The '3.2 Endpoint consumption' scenario with asset set to three spaces returns FAIL. Which field causes it?
+   expected: asset
+   computed: asset
+   rationale: normalise() strips spaces, so '   ' becomes '' and counts as blank. Every other field is filled, so asset is the only reason given.
+   check: OK
+Q3 (boundary): Policy check: what is returned for (a) a whitespace-only control, (b) threat '  Data Exposure ' with control 'ACCESS CONTROL', (c) unknown threat 'model theft'?
+   expected: ('FAIL', 'PASS', 'FLAG')
+   computed: ('FAIL', 'PASS', 'FLAG')
+   rationale: Chosen policy: values are compared after strip() and lower(). Blank after stripping means missing (FAIL); case and padding are ignored (PASS); a threat not in THREAT_CONTROLS cannot be checked automatically, so it goes to human review (FLAG).
+   check: OK
+exit code: 0

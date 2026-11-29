@@ -1,0 +1,78 @@
+R39-T050 inputs (all FICTIONAL; cloud behaviour SIMULATED/described only)
+
+== SCENARIOS ==
+{
+  "name": "FICTIONAL: patient CSV uploaded to the workspace",
+  "lesson_section": "2.3 Loading the Dataset",
+  "asset": "heart-failure patient records (CSV dataset)",
+  "threat": "data exposure",
+  "control": "access control",
+  "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"
+}
+{
+  "name": "FICTIONAL: model endpoint deployed by Riverbend Clinic",
+  "lesson_section": "3.1 Model deployment",
+  "asset": "deployed heart-failure prediction endpoint",
+  "threat": "unauthenticated access",
+  "control": "enable authentication",
+  "residual_risk": "a holder of a valid key can still send requests (SIMULATED, described only)"
+}
+{
+  "name": "FICTIONAL: api_key pasted into a shared consume script",
+  "lesson_section": "3.2 Endpoint consumption",
+  "asset": "endpoint primary key (api_key)",
+  "threat": "credential leak",
+  "control": "secret store",
+  "residual_risk": "the key is exposed in memory while the script runs (SIMULATED, described only)"
+}
+
+== THREAT_CONTROLS ==
+data exposure: ['access control', 'data minimisation', 'encryption at rest']
+unauthenticated access: ['enable authentication', 'network restriction']
+credential leak: ['key rotation', 'secret store']
+
+== RUBRIC_DEMO variants ==
+-- complete scenario
+{
+  "name": "FICTIONAL: patient CSV uploaded to the workspace",
+  "lesson_section": "2.3 Loading the Dataset",
+  "asset": "heart-failure patient records (CSV dataset)",
+  "threat": "data exposure",
+  "control": "access control",
+  "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"
+}
+-- asset removed
+{
+  "name": "FICTIONAL: patient CSV uploaded to the workspace",
+  "lesson_section": "2.3 Loading the Dataset",
+  "threat": "data exposure",
+  "control": "access control",
+  "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"
+}
+-- mismatched control
+{
+  "name": "FICTIONAL: patient CSV uploaded to the workspace",
+  "lesson_section": "2.3 Loading the Dataset",
+  "asset": "heart-failure patient records (CSV dataset)",
+  "threat": "data exposure",
+  "control": "key rotation",
+  "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"
+}
+
+== APPLIED_QUESTIONS ==
+Q1 (predict): What status does check_scenario return for the '3.1 Model deployment' scenario if its control is changed to 'key rotation'?
+  expected_answer: 'FLAG'
+  rationale: All fields are filled, so it cannot FAIL. 'key rotation' is allowed only for 'credential leak', not for 'unauthenticated access', so the control does not match the threat and a human must review it.
+  input 1: {"name": "FICTIONAL: model endpoint deployed by Riverbend Clinic", "lesson_section": "3.1 Model deployment", "asset": "deployed heart-failure prediction endpoint", "threat": "unauthenticated access", "control": "key rotation", "residual_risk": "a holder of a valid key can still send requests (SIMULATED, described only)"}
+
+Q2 (diagnose): The '3.2 Endpoint consumption' scenario with asset set to three spaces returns FAIL. Which field causes it?
+  expected_answer: 'asset'
+  rationale: normalise() strips spaces, so '   ' becomes '' and counts as blank. Every other field is filled, so asset is the only reason given.
+  input 1: {"name": "FICTIONAL: api_key pasted into a shared consume script", "lesson_section": "3.2 Endpoint consumption", "asset": "   ", "threat": "credential leak", "control": "secret store", "residual_risk": "the key is exposed in memory while the script runs (SIMULATED, described only)"}
+
+Q3 (boundary): Policy check: what is returned for (a) a whitespace-only control, (b) threat '  Data Exposure ' with control 'ACCESS CONTROL', (c) unknown threat 'model theft'?
+  expected_answer: ('FAIL', 'PASS', 'FLAG')
+  rationale: Chosen policy: values are compared after strip() and lower(). Blank after stripping means missing (FAIL); case and padding are ignored (PASS); a threat not in THREAT_CONTROLS cannot be checked automatically, so it goes to human review (FLAG).
+  input 1: {"name": "FICTIONAL: patient CSV uploaded to the workspace", "lesson_section": "2.3 Loading the Dataset", "asset": "heart-failure patient records (CSV dataset)", "threat": "data exposure", "control": "   ", "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"}
+  input 2: {"name": "FICTIONAL: patient CSV uploaded to the workspace", "lesson_section": "2.3 Loading the Dataset", "asset": "heart-failure patient records (CSV dataset)", "threat": "  Data Exposure ", "control": "ACCESS CONTROL", "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"}
+  input 3: {"name": "FICTIONAL: patient CSV uploaded to the workspace", "lesson_section": "2.3 Loading the Dataset", "asset": "heart-failure patient records (CSV dataset)", "threat": "model theft", "control": "access control", "residual_risk": "a workspace member with read access can still export the data (SIMULATED, described only)"}
