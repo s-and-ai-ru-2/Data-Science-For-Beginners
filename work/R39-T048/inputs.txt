@@ -1,0 +1,41 @@
+R39-T048 inputs
+===============
+
+Database: sqlite3.connect(":memory:")
+Schema:   CREATE TABLE items (name TEXT NOT NULL, category TEXT NOT NULL)
+Insert:   INSERT INTO items (name, category) VALUES (?, ?)   (executemany, one transaction)
+Query:    SELECT name FROM items WHERE category = ? ORDER BY name
+
+Fixture rows (FIXTURE in example.py, insertion order):
+  ("tea", "drink")
+  ("rice", "food")
+  ("coffee", "drink")
+
+Extra rows used only inside individual tests:
+  ("biscuit", "kid's")                                    quote-in-data exact match
+  ("water", "drink"), ("cocoa", "drink"), ("juice", "drink")   out-of-order ordering test
+
+Valid queries (category):
+  "drink"
+  "food"
+  "snack"                  unknown category
+  "kid's"                  quote character, after inserting ("biscuit", "kid's")
+  "kid"                    prefix of "kid's", must not match
+  "drink' OR '1'='1"       injection-style text (INJECTION_CATEGORY)
+
+Invalid query inputs (ValueError before any SQL runs):
+  None
+  ""
+  "   "
+  123
+
+Invalid insert inputs (sqlite3.IntegrityError from NOT NULL, batch rolled back):
+  [("milk", None)]
+  [("bread", "food"), ("milk", None)]      valid row in same batch must not be stored
+  [(None, "drink")]
+
+Recovery: after each failure above, items_in_category(conn, "drink") on the
+same connection.
+
+Negative check mutation (work/R39-T048/negative_check.py, temp copy only):
+  expected "drink" result ["coffee", "tea"] -> ["tea", "coffee"]
