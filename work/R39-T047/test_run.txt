@@ -1,0 +1,21 @@
+$ python3 -m unittest discover -s 4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t047 -p "test_*.py" -v
+test_approve_after_denied_raises (test_example.BoundaryTests.test_approve_after_denied_raises) ... ok
+test_deny_after_completed_raises (test_example.BoundaryTests.test_deny_after_completed_raises) ... ok
+test_deny_after_denied_raises (test_example.BoundaryTests.test_deny_after_denied_raises) ... ok
+test_second_approve_after_completed_raises (test_example.BoundaryTests.test_second_approve_after_completed_raises) ... ok
+test_empty_client_id_raises_value_error (test_example.FailureTests.test_empty_client_id_raises_value_error) ... ok
+test_empty_request_id_raises_value_error (test_example.FailureTests.test_empty_request_id_raises_value_error) ... ok
+test_owner_can_still_decide_after_wrong_client (test_example.FailureTests.test_owner_can_still_decide_after_wrong_client) ... ok
+test_wrong_client_approve_changes_nothing (test_example.FailureTests.test_wrong_client_approve_changes_nothing) ... ok
+test_wrong_client_deny_changes_nothing (test_example.FailureTests.test_wrong_client_deny_changes_nothing) ... ok
+test_approve_calls_stub_once_and_completes (test_example.NormalTests.test_approve_calls_stub_once_and_completes) ... ok
+test_deny_never_calls_stub (test_example.NormalTests.test_deny_never_calls_stub) ... ok
+test_new_request_is_pending (test_example.NormalTests.test_new_request_is_pending) ... ok
+test_readme_contains_expected_table (test_example.RegressionTests.test_readme_contains_expected_table) ... ok
+test_worked_example_matches_expected_rows (test_example.RegressionTests.test_worked_example_matches_expected_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.000s
+
+OK
+exit code: 0

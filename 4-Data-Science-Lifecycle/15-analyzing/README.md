@@ -37,6 +37,38 @@ You don’t have to wait until the data is thoroughly cleaned and analyzed to st
 ## Exploring to identify inconsistencies
 All the topics in this lesson can help identify missing or inconsistent values, but Pandas provides functions to check for some of these. [isna() or isnull()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.isna.html) can check for missing values. One important piece of exploring for these values within your data is to explore why they ended up that way in the first place. This can help you decide on what [actions to take to resolve them](/2-Working-With-Data/08-data-preparation/notebook.ipynb).
 
+## Applied example (R39-T047)
+
+[Client-consent gate worked example](applied-labs/r39-t047/README.md) is a
+small local state machine. A server asks a client to sample a model, and the
+owning client approves or denies the request. Here "sampling" means asking a
+model for output, not `DataFrame.sample()`. This lesson covers EDA, not
+consent, so the example is an extension. The link is checking that a model ran
+only when it was allowed to, by reading the event log for inconsistencies.
+
+The three consent rules:
+
+1. A denied request never calls the model stub.
+2. An approved request calls the model stub exactly once.
+3. A completed request cannot be approved again.
+
+Run it from the repository root (Python 3 standard library only):
+
+```bash
+python3 4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t047/example.py
+```
+
+The fixture is the fixed scenario in `run_worked_example()`. Request `req-A`
+is approved, then approved again (rejected). Request `req-B` is denied, then
+approved (rejected). The expected output is a 7-row table, and the tests check
+it exactly. Run the tests with
+`python3 -m unittest discover -s 4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t047 -p "test_*.py"`.
+
+Scope and limits: `FakeModel` is **SIMULATED** and returns a fixed string.
+There is no real model, client device or network. The example makes no claims
+about hardware, cloud services or model performance. A real-service extension
+is out of scope.
+
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ds/quiz/29)
 
 ## Assignment
