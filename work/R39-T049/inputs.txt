@@ -1,0 +1,68 @@
+R39-T049 inputs (all FICTIONAL, generated from example.py)
+
+== Scenarios ==
+[
+  {
+    "name": "FICTIONAL: Office IoT temperature feed",
+    "lesson_section": "Where to get Data",
+    "asset": "Minute-by-minute temperature readings from office IoT sensors",
+    "threat": "tampering",
+    "control": "checksum",
+    "residual_risk": "A sensor could be faulty before the checksum is computed, so wrong readings can still look valid."
+  },
+  {
+    "name": "FICTIONAL: Stored post-purchase survey table",
+    "lesson_section": "What you can do with Data",
+    "asset": "Survey answers stored in a relational database table",
+    "threat": "data leak",
+    "control": "access control",
+    "residual_risk": "A person who is allowed to read the table could still copy it."
+  },
+  {
+    "name": "FICTIONAL: Online course quiz scores",
+    "lesson_section": "Digitalization and Digital Transformation",
+    "asset": "Multiple-choice test results for each course module",
+    "threat": "loss",
+    "control": "backup",
+    "residual_risk": "Results recorded after the last backup can be lost."
+  }
+]
+
+== RUBRIC_DEMO (label | scenario | expected) ==
+complete scenario | {"name": "FICTIONAL: Office IoT temperature feed", "lesson_section": "Where to get Data", "asset": "Minute-by-minute temperature readings from office IoT sensors", "threat": "tampering", "control": "checksum", "residual_risk": "A sensor could be faulty before the checksum is computed, so wrong readings can still look valid."} | PASS
+asset removed | {"name": "FICTIONAL: Stored post-purchase survey table", "lesson_section": "What you can do with Data", "threat": "data leak", "control": "access control", "residual_risk": "A person who is allowed to read the table could still copy it."} | FAIL
+mismatched control (tampering + backup) | {"name": "FICTIONAL: Office IoT temperature feed", "lesson_section": "Where to get Data", "asset": "Minute-by-minute temperature readings from office IoT sensors", "threat": "tampering", "control": "backup", "residual_risk": "A sensor could be faulty before the checksum is computed, so wrong readings can still look valid."} | FLAG
+
+== Required fields ==
+asset, threat, control, residual_risk
+
+== THREAT_CONTROLS ==
+data leak -> ['access control', 'encryption']
+tampering -> ['checksum', 'signing']
+loss -> ['backup']
+
+== CONTROL_SYNONYMS (normalized config only) ==
+tls encryption -> encryption
+hash check -> checksum
+digital signature -> signing
+role-based access -> access control
+nightly backup -> backup
+
+== Configurations ==
+strict: exact, case-sensitive match against THREAT_CONTROLS
+normalized: trim/lowercase/collapse spaces, then CONTROL_SYNONYMS, then exact match
+lenient: allowed control name appears as a substring of the normalized control
+
+== Labelled cases (id | answer | expected) ==
+C01 exact checksum | {"threat": "tampering", "control": "checksum", "residual_risk": "Some risk remains.", "asset": "Sensor feed"} | PASS
+C02 missing asset | {"threat": "loss", "control": "backup", "residual_risk": "Some risk remains."} | FAIL
+C03 blank asset | {"threat": "loss", "control": "backup", "residual_risk": "Some risk remains.", "asset": "   "} | FAIL
+C04 'Access Control' capitalised | {"threat": "data leak", "control": "Access Control", "residual_risk": "Some risk remains.", "asset": "Survey table"} | PASS
+C05 'TLS encryption' | {"threat": "data leak", "control": "TLS encryption", "residual_risk": "Some risk remains.", "asset": "Survey export"} | PASS
+C06 'Hash check' | {"threat": "tampering", "control": "Hash check", "residual_risk": "Some risk remains.", "asset": "Sensor feed"} | PASS
+C07 'SHA-256 checksum' | {"threat": "tampering", "control": "SHA-256 checksum", "residual_risk": "Some risk remains.", "asset": "Sensor feed"} | PASS
+C08 'no backup' (negated) | {"threat": "loss", "control": "no backup", "residual_risk": "Some risk remains.", "asset": "Quiz scores"} | FLAG
+C09 backup for data leak | {"threat": "data leak", "control": "backup", "residual_risk": "Some risk remains.", "asset": "Survey table"} | FLAG
+C10 missing residual_risk | {"asset": "Quiz scores", "threat": "loss", "control": "backup"} | FAIL
+C11 'without encryption' (negated) | {"threat": "data leak", "control": "without encryption", "residual_risk": "Some risk remains.", "asset": "Survey table"} | FLAG
+C12 unknown threat | {"threat": "phishing", "control": "training", "residual_risk": "Some risk remains.", "asset": "Web logs"} | FLAG

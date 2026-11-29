@@ -1,0 +1,27 @@
+Scenarios (FICTIONAL), config 'normalized':
+- FICTIONAL: Office IoT temperature feed
+  lesson section: Where to get Data
+  verdict: PASS (reasons: none)
+- FICTIONAL: Stored post-purchase survey table
+  lesson section: What you can do with Data
+  verdict: PASS (reasons: none)
+- FICTIONAL: Online course quiz scores
+  lesson section: Digitalization and Digital Transformation
+  verdict: PASS (reasons: none)
+
+Rubric demo (derived from the scenarios above):
+- complete scenario: FICTIONAL: Office IoT temperature feed
+  verdict: PASS (reasons: none)
+- asset removed: FICTIONAL: Stored post-purchase survey table
+  verdict: FAIL (reasons: missing or blank field: asset)
+- mismatched control (tampering + backup): FICTIONAL: Office IoT temperature feed
+  verdict: FLAG (reasons: control 'backup' is not an allowed control for threat 'tampering' (config 'normalized'): needs human review)
+
+Experiment over 12 FICTIONAL labelled cases:
+| config | correct/total | false flags | missed flags |
+| --- | --- | --- | --- |
+| strict | 8/12 | 4 | 0 |
+| normalized | 11/12 | 1 | 0 |
+| lenient | 9/12 | 1 | 2 |
+
+Trade-off: strict never misses a flag but wrongly flags 4 harmless wordings; lenient accepts most wordings but misses 2 negated controls; normalized scores best on these toy cases only because its synonym list was written for them.
