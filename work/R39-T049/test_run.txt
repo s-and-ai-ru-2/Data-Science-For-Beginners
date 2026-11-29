@@ -1,0 +1,27 @@
+test_extra_keys_are_ignored (test_example.BoundaryCase.test_extra_keys_are_ignored) ... ok
+test_non_dict_raises_type_error (test_example.BoundaryCase.test_non_dict_raises_type_error) ... ok
+test_unknown_config_raises_value_error (test_example.BoundaryCase.test_unknown_config_raises_value_error) ... ok
+test_unknown_threat_is_flagged (test_example.BoundaryCase.test_unknown_threat_is_flagged) ... ok
+test_experiment_is_deterministic (test_example.Experiment.test_experiment_is_deterministic) ... ok
+test_experiment_numbers (test_example.Experiment.test_experiment_numbers) ... ok
+test_totals_add_up (test_example.Experiment.test_totals_add_up) ... ok
+test_blank_asset_fails (test_example.FailureCase.test_blank_asset_fails) ... ok
+test_missing_asset_fails (test_example.FailureCase.test_missing_asset_fails) ... ok
+test_unrelated_control_is_flagged (test_example.FlagCase.test_unrelated_control_is_flagged) ... ok
+test_lesson_readme_links_to_applied_lab (test_example.LessonLink.test_lesson_readme_links_to_applied_lab) ... ok
+test_lesson_sections_are_real_headings (test_example.LessonLink.test_lesson_sections_are_real_headings) ... ok
+test_all_three_scenarios_pass_in_every_config (test_example.NormalCase.test_all_three_scenarios_pass_in_every_config) ... ok
+test_complete_scenario_passes (test_example.NormalCase.test_complete_scenario_passes) ... ok
+test_scenarios_are_labelled_fictional (test_example.NormalCase.test_scenarios_are_labelled_fictional) ... ok
+test_lab_readme_expected_output_matches_example (test_example.Regression.test_lab_readme_expected_output_matches_example) ... ok
+test_lab_readme_table_matches_experiment (test_example.Regression.test_lab_readme_table_matches_experiment) ... ok
+test_demo_has_pass_fail_flag (test_example.RubricDemo.test_demo_has_pass_fail_flag) ... ok
+test_demo_variants_do_not_change_scenarios (test_example.RubricDemo.test_demo_variants_do_not_change_scenarios) ... ok
+test_printed_demo_verdicts (test_example.RubricDemo.test_printed_demo_verdicts) ... ok
+test_explanation_quality_does_not_change_verdict (test_example.StructureOnly.test_explanation_quality_does_not_change_verdict) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+OK
+exit code: 0

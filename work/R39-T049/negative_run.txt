@@ -1,0 +1,32 @@
+Changed expected value: ("strict", 8, 12, 4, 0),  ->  ("strict", 9, 12, 4, 0),
+.....F...............
+======================================================================
+FAIL: test_experiment_numbers (test_example.Experiment.test_experiment_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/tk/6fgn16_n7f1b2gz1zsx7fjyc0000gn/T/tmpg1q1ui1y/1-Introduction/01-defining-data-science/applied-labs/r39-t049/test_example.py", line 137, in test_experiment_numbers
+    self.assertEqual(actual, EXPECTED_EXPERIMENT)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('strict', 8, 12, 4, 0), ('normalized', 11, 12, 1, 0[23 chars], 2)] != [('strict', 9, 12, 4, 0), ('normalized', 11, 12, 1, 0[23 chars], 2)]
+
+First differing element 0:
+('strict', 8, 12, 4, 0)
+('strict', 9, 12, 4, 0)
+
+- [('strict', 8, 12, 4, 0),
+?             ^
+
++ [('strict', 9, 12, 4, 0),
+?             ^
+
+   ('normalized', 11, 12, 1, 0),
+   ('lenient', 9, 12, 1, 2)]
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+FAILED (failures=1)
+
+unittest exit code (deliberately wrong expectation): 1
+NEGATIVE CHECK OK: the wrong expected value makes the suite fail.
+negative_check.py exit code: 0

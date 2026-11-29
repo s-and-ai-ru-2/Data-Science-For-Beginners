@@ -160,6 +160,28 @@ Visit [`notebook.ipynb`](./notebook.ipynb ':ignore') to read through the code.  
 * **Task 1**: Modify the code above to find out related concepts for the fields of **Big Data** and **Machine Learning**
 * **Task 2**: [Think About Data Science Scenarios](assignment.md)
 
+## Applied example (R39-T049)
+
+The [security-scenario rubric checker](applied-labs/r39-t049/README.md) is a
+small local example. It ties three FICTIONAL scenarios to the headings
+"Where to get Data", "What you can do with Data" and "Digitalization and
+Digital Transformation". It records each one as asset, threat, control and
+residual risk. A structural checker gives PASS, FAIL (for example, a missing
+asset) or FLAG (a control unrelated to the threat, sent to human review).
+Its printed "Rubric demo" shows one example of each verdict.
+The example then compares three matching configurations (`strict`,
+`normalized`, `lenient`) on 12 FICTIONAL labelled cases.
+
+Scope and limits: this lesson has no security or grading section, so the
+scenarios use the data-journey headings instead. The checker only checks
+structure. Humans judge the explanations. All data is toy data, and this is
+not a real security assessment. It makes no claims about real-world
+accuracy. Prerequisites: Python 3 standard library and a local checkout.
+
+```bash
+python3 1-Introduction/01-defining-data-science/applied-labs/r39-t049/example.py
+```
+
 ## Credits
 
 This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)
