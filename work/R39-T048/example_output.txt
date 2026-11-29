@@ -1,0 +1,10 @@
+$ (cd 2-Working-With-Data/06-non-relational/applied-labs/r39-t048 && python3 example.py)
+drink -> ['coffee', 'tea']
+"drink' OR '1'='1" -> []
+invalid insert ('milk', None) -> sqlite3.IntegrityError: NOT NULL constraint failed: items.category
+  why: category is NOT NULL, so a missing value is rejected;
+  the transaction was rolled back and no row was added.
+invalid query '' -> ValueError: category is empty; pass a non-empty string
+  why: an empty category is checked in Python before any SQL runs.
+recovery query 'drink' on the same connection -> ['coffee', 'tea']
+exit code: 0

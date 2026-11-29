@@ -1,0 +1,21 @@
+$ python3 -m unittest discover -s 2-Working-With-Data/06-non-relational/applied-labs/r39-t048 -p "test_*.py" -v
+test_injection_style_category_is_literal (test_example.BoundaryCases.test_injection_style_category_is_literal) ... ok
+test_quote_category_matches_only_exact_row (test_example.BoundaryCases.test_quote_category_matches_only_exact_row) ... ok
+test_unknown_category_returns_empty_list (test_example.BoundaryCases.test_unknown_category_returns_empty_list) ... ok
+test_bad_categories_raise_value_error (test_example.FailureCases.test_bad_categories_raise_value_error) ... ok
+test_missing_category_insert_raises_integrity_error_and_inserts_nothing (test_example.FailureCases.test_missing_category_insert_raises_integrity_error_and_inserts_nothing) ... ok
+test_missing_name_insert_raises_integrity_error (test_example.FailureCases.test_missing_name_insert_raises_integrity_error) ... ok
+test_value_error_raised_before_touching_db (test_example.FailureCases.test_value_error_raised_before_touching_db) ... ok
+test_drink_returns_coffee_and_tea_in_name_order (test_example.NormalCases.test_drink_returns_coffee_and_tea_in_name_order) ... ok
+test_food_returns_rice (test_example.NormalCases.test_food_returns_rice) ... ok
+test_results_sorted_even_if_inserted_out_of_order (test_example.OrderingCases.test_results_sorted_even_if_inserted_out_of_order) ... ok
+test_query_works_after_failed_insert (test_example.RecoveryCases.test_query_works_after_failed_insert) ... ok
+test_query_works_after_failed_query (test_example.RecoveryCases.test_query_works_after_failed_query) ... ok
+test_recover_demo_returns_correct_result_on_same_connection (test_example.RecoveryCases.test_recover_demo_returns_correct_result_on_same_connection) ... ok
+test_injection_does_not_return_all_rows (test_example.SafetyCases.test_injection_does_not_return_all_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+exit code: 0

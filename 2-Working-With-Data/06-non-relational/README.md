@@ -147,3 +147,26 @@ Try to run a few select queries to find the documents that have Microsoft in the
 ## Assignment
 
 [Soda Profits](assignment.md)
+
+## Applied example (R39-T048)
+
+[Parameterized query, failure and recovery](applied-labs/r39-t048/README.md)
+is a small local Python example. It uses an in-memory SQLite `items` table
+with the rows `(tea, drink)`, `(rice, food)` and `(coffee, drink)`. It
+queries by category with `?` parameters, rejects missing or invalid data,
+and shows that the same connection still works on the next valid query.
+
+Note that SQLite is a *relational* database. Here it is only a local
+stand-in for the `WHERE` / `ORDER BY` style of query that this lesson runs
+in Cosmos DB. The lab README explains the contrast.
+
+**Scope and limits:** in-memory toy data only, with Python 3 standard
+library and a local checkout as the only prerequisites. There is no real
+database server and no cloud service, and the example makes no performance
+claims.
+
+```bash
+cd applied-labs/r39-t048 && python3 example.py
+```
+
+Expected result for the `drink` category: `drink -> ['coffee', 'tea']`.

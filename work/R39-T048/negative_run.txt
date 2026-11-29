@@ -1,0 +1,27 @@
+$ python3 work/R39-T048/negative_check.py
+mutation: test_drink_returns_coffee_and_tea_in_name_order now expects ["tea", "coffee"]
+.......F......
+======================================================================
+FAIL: test_drink_returns_coffee_and_tea_in_name_order (test_example.NormalCases.test_drink_returns_coffee_and_tea_in_name_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/tk/6fgn16_n7f1b2gz1zsx7fjyc0000gn/T/tmpsmxihp7z/test_example.py", line 26, in test_drink_returns_coffee_and_tea_in_name_order
+    self.assertEqual(example.items_in_category(self.conn, "drink"), ["tea", "coffee"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['coffee', 'tea'] != ['tea', 'coffee']
+
+First differing element 0:
+'coffee'
+'tea'
+
+- ['coffee', 'tea']
++ ['tea', 'coffee']
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (failures=1)
+
+mutated suite exit code: 1
+negative check OK: a wrong expected value makes the suite fail
+negative_check.py exit code: 0
