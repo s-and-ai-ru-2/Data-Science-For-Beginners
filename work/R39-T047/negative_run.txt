@@ -1,0 +1,20 @@
+$ python3 work/R39-T047/negative_check.py
+Mutation: 'self.assertEqual(model.call_count, 1)  # approve calls stub once' -> 'self.assertEqual(model.call_count, 2)  # approve calls stub once'
+.........F....
+======================================================================
+FAIL: test_approve_calls_stub_once_and_completes (test_example.NormalTests.test_approve_calls_stub_once_and_completes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/tk/6fgn16_n7f1b2gz1zsx7fjyc0000gn/T/tmp9w8r0qz5/test_example.py", line 55, in test_approve_calls_stub_once_and_completes
+    self.assertEqual(model.call_count, 2)  # approve calls stub once
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (failures=1)
+
+mutated run exit code: 1
+NEGATIVE CHECK PASSED: the wrong expected value made the test fail.
+negative_check.py exit code: 0

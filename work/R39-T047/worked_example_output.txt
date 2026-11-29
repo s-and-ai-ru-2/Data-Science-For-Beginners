@@ -1,0 +1,13 @@
+$ python3 4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t047/example.py
+Client-consent gate worked example (FakeModel is SIMULATED)
+
+| step | event | state | stub_calls |
+|---:|---|---|---:|
+| 1 | create req-A for client-1 | PENDING | 0 |
+| 2 | approve req-A by client-1 | COMPLETED | 1 |
+| 3 | approve req-A by client-1 (rejected: InvalidTransition) | COMPLETED | 1 |
+| 4 | create req-B for client-2 | PENDING | 0 |
+| 5 | approve req-B by client-9 (rejected: NotOwner) | PENDING | 0 |
+| 6 | deny req-B by client-2 | DENIED | 0 |
+| 7 | approve req-B by client-2 (rejected: InvalidTransition) | DENIED | 0 |
+exit code: 0
