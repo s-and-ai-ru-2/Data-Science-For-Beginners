@@ -1,0 +1,12 @@
+[PASS] Complete scenario
+[FAIL] Missing-asset scenario
+  ISSUE: Missing or empty required field: 'asset'
+[PASS] Unrelated-control scenario
+  FLAG:  Control appears unrelated to the stated threat — flagged for human review
+
+--- Mock limitations ---
+The LocalRiskAssessor does NOT establish:
+  - Real threat-intelligence feed currency
+  - Network latency / timeout behavior
+  - Authentication / authorization flows
+  - Rate limiting or quota enforcement

@@ -1,0 +1,20 @@
+test_mixed_batch (test_example.TestBatchValidation.test_mixed_batch) ... ok
+test_each_field_missing (test_example.TestBoundaryCases.test_each_field_missing) ... ok
+test_smallest_valid (test_example.TestBoundaryCases.test_smallest_valid) ... ok
+test_whitespace_only_treated_as_empty (test_example.TestBoundaryCases.test_whitespace_only_treated_as_empty) ... ok
+test_no_flags (test_example.TestCompleteScenario.test_no_flags) ... ok
+test_passes (test_example.TestCompleteScenario.test_passes) ... ok
+test_all_empty_does_not_pass (test_example.TestDeliberateWrongResult.test_all_empty_does_not_pass) ... ok
+test_known_good_not_reported_bad (test_example.TestDeliberateWrongResult.test_known_good_not_reported_bad) ... ok
+test_instance (test_example.TestLocalAdapterInterface.test_instance) ... ok
+test_is_subclass (test_example.TestLocalAdapterInterface.test_is_subclass) ... ok
+test_fails (test_example.TestMissingAssetScenario.test_fails) ... ok
+test_issue_mentions_asset (test_example.TestMissingAssetScenario.test_issue_mentions_asset) ... ok
+test_flag_mentions_review (test_example.TestUnrelatedControlScenario.test_flag_mentions_review) ... ok
+test_flagged (test_example.TestUnrelatedControlScenario.test_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.000s
+
+OK
+exit_code=0

@@ -105,3 +105,27 @@ Applying the Data Science Lifecycle involves multiple roles and tasks, where som
 ## Assignment
 
 [Assessing a Dataset](assignment.md)
+
+---
+
+## Applied Lab: Security-Scenario Rubric — Offline Service Adapter (R39-T055)
+
+> An offline-service-adapter example extending this lesson. Puts the external
+> dependency (a threat-intelligence API) behind a callable interface
+> (`RiskAssessor`) and supplies a deterministic local adapter
+> (`LocalRiskAssessor`).
+>
+> **Scope:** Local Python fixtures only — no cloud service, GPU or trained
+> model. The mock does NOT establish: real threat-intelligence feed currency,
+> network latency/timeouts, authentication flows, or rate limiting.
+>
+> See [applied-labs/r39-t055/README.md](applied-labs/r39-t055/README.md) for
+> invocation, fixture details and expected output.
+
+```bash
+# Run the demo
+python3 4-Data-Science-Lifecycle/14-Introduction/applied-labs/r39-t055/example.py
+
+# Run the tests
+python3 -m unittest discover -s 4-Data-Science-Lifecycle/14-Introduction/applied-labs/r39-t055 -p "test_*.py"
+```
