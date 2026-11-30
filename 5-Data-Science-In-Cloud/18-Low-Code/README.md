@@ -337,3 +337,39 @@ You can go further into Low code/No code AutoML by reading this [documentation](
 ## Assignment
 
 [Low code/No code Data Science project on Azure ML](assignment.md)
+
+## Applied Lab: Structural Risk Rubric & State Invariants (Local Simulation)
+
+This short extension illustrates operational risk modeling for the Azure ML workflow in sections `2.2.2`, `2.3`, and `3.2` by encoding three fictional scenarios with `asset`, `threat`, `control`, and `residual_risk` fields and checking them against a deterministic structural rubric while recording intermediate state after every step.
+
+- **Implementation:** [applied-labs/r39-t044/example.py](applied-labs/r39-t044/example.py)
+- **Tests:** [applied-labs/r39-t044/test_rubric.py](applied-labs/r39-t044/test_rubric.py)
+- **Prerequisite tools:** Python 3 (`python3`, standard library only; no model download, paid provider, Azure subscription, GPU, or physical device required)
+- **Simulation / scope boundary:** This lab runs in `deterministic_local_rubric_simulation` mode on local in-memory fixtures. It checks only the structural rubric (required fields and threat-control keyword consistency) and does **not** provision Azure ML resources, train AutoML models, query live endpoints, or replace human review of explanation quality.
+
+### Exact Invocation
+
+Run from the repository root:
+
+```bash
+python3 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t044/example.py
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t044 -p "test_*.py"
+```
+
+### Fixture and Expected Output
+
+- **Fixture (`DEFAULT_SCENARIOS`):**
+  1. `scenario-1-complete-endpoint-auth` (`3.2 Endpoint consumption`): complete fields with matching endpoint authentication/Key Vault/HTTPS control -> `PASS`
+  2. `scenario-2-missing-asset` (`2.2.2 Creating a compute cluster`): empty `asset` -> `FAIL`
+  3. `scenario-3-unrelated-control` (`2.3 Loading the Dataset`): complete fields, but control addresses idle compute nodes instead of dataset storage/schema threats -> `FLAG_FOR_REVIEW`
+- **Expected output:**
+  - `summary.total_scenarios`: `3`
+  - `summary.counts`: `{"PASS": 1, "FAIL": 1, "FLAG_FOR_REVIEW": 1}`
+  - `summary.statuses`: `["PASS", "FAIL", "FLAG_FOR_REVIEW"]`
+  - Each scenario includes `human_review_required: true`, `rubric_scope: "structural_rubric_only (human review judges explanation quality)"`, and four ordered `intermediate_states` entries (`normalize_and_bind_section`, `check_required_fields`, `check_threat_control_consistency`, `derive_verdict`) verified by `verify_state_invariants`.
+

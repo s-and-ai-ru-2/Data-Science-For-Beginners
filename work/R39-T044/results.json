@@ -1,0 +1,178 @@
+{
+  "task_id": "R39-T044",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "total_checks": 6,
+  "failed_checks": [],
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "normal_three_scenarios",
+      "category": "normal",
+      "inputs": {
+        "fixture": "DEFAULT_SCENARIOS (3 scenarios)"
+      },
+      "expected": {
+        "returncode": 0,
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "FLAG_FOR_REVIEW"
+        ],
+        "counts": {
+          "PASS": 1,
+          "FAIL": 1,
+          "FLAG_FOR_REVIEW": 1
+        },
+        "intermediate_step_count_per_scenario": 4
+      },
+      "actual": {
+        "returncode": 0,
+        "statuses": [
+          "PASS",
+          "FAIL",
+          "FLAG_FOR_REVIEW"
+        ],
+        "counts": {
+          "PASS": 1,
+          "FAIL": 1,
+          "FLAG_FOR_REVIEW": 1
+        },
+        "intermediate_step_counts": [
+          4,
+          4,
+          4
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_whitespace_and_unknown_topic",
+      "category": "boundary",
+      "inputs": {
+        "scenarios": [
+          {
+            "scenario_id": "boundary-whitespace-asset",
+            "lesson_section": "3.1 Model deployment",
+            "asset": "   ",
+            "threat": "Unauthenticated ACI endpoint",
+            "control": "Enable authentication",
+            "residual_risk": "Low"
+          },
+          {
+            "scenario_id": "boundary-unknown-threat",
+            "lesson_section": "2.1 Create an Azure ML workspace",
+            "asset": "Workspace key vault",
+            "threat": "Unrecognized custom threat",
+            "control": "Rotate credentials",
+            "residual_risk": "Low"
+          }
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "statuses": [
+          "FAIL",
+          "FLAG_FOR_REVIEW"
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "statuses": [
+          "FAIL",
+          "FLAG_FOR_REVIEW"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_deliberate_wrong_expected_statuses",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--expected-statuses",
+          "PASS,PASS,PASS"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Assertion failed: expected statuses ['PASS', 'PASS', 'PASS'], got ['PASS', 'FAIL', 'FLAG_FOR_REVIEW']"
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_missing_scenarios_file",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--scenarios-file",
+          "5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t044/missing.json"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Error: [Errno 2] No such file or directory: '5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t044/missing.json'"
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_discover",
+      "category": "test_suite",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t044",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "expected": {
+        "returncode": 0,
+        "nonzero_test_count": true
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 9
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_nonzero_exit_on_deliberate_failure",
+      "category": "failure_framework",
+      "inputs": {
+        "asserted_wrong_statuses": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "actual_statuses": [
+          "PASS",
+          "FAIL",
+          "FLAG_FOR_REVIEW"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true,
+        "contains_FAILED": true
+      },
+      "actual": {
+        "returncode": 1,
+        "contains_FAILED": true,
+        "ran_1_test": true
+      },
+      "passed": true
+    }
+  ]
+}
