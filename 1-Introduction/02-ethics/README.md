@@ -261,3 +261,26 @@ Courses and books help with understanding core ethics concepts and challenges, w
 # Assignment 
 
 [Write A Data Ethics Case Study](assignment.md)
+
+---
+
+## Applied Lab: Group-Metric Comparison (R39-T053)
+
+> A compare-two-approaches example extending this lesson. Calculates outcome
+> rates for two fictional groups and reports sample counts alongside rates.
+> Does **not** infer causation from the difference.
+>
+> **Scope:** Local Python fixtures only — binary outcomes, no confidence
+> intervals. Two independent implementations are cross-checked with identical
+> inputs. An empty group is undefined (not rate 0).
+>
+> See [applied-labs/r39-t053/README.md](applied-labs/r39-t053/README.md) for
+> invocation, fixture details and expected output.
+
+```bash
+# Run the demo
+python3 1-Introduction/02-ethics/applied-labs/r39-t053/example.py
+
+# Run the tests
+python3 -m unittest discover -s 1-Introduction/02-ethics/applied-labs/r39-t053 -p "test_*.py"
+```

@@ -1,0 +1,19 @@
+test_all_ones_rate_is_one (test_example.TestDeliberateWrongResult.test_all_ones_rate_is_one) ... ok
+test_wrong_rate_detected (test_example.TestDeliberateWrongResult.test_wrong_rate_detected)
+If rate were always 0 (a bug), this test would catch it. ... ok
+test_different_n (test_example.TestDocumentedFixture.test_different_n) ... ok
+test_rate_a (test_example.TestDocumentedFixture.test_rate_a) ... ok
+test_rate_b (test_example.TestDocumentedFixture.test_rate_b) ... ok
+test_rate_difference_zero (test_example.TestDocumentedFixture.test_rate_difference_zero) ... ok
+test_empty_in_compare_raises (test_example.TestEmptyGroup.test_empty_in_compare_raises) ... ok
+test_empty_in_independent_raises (test_example.TestEmptyGroup.test_empty_in_independent_raises) ... ok
+test_empty_raises (test_example.TestEmptyGroup.test_empty_raises) ... ok
+test_matches_expected (test_example.TestExpectedResultTable.test_matches_expected) ... ok
+test_documented_fixture (test_example.TestTwoApproachesAgree.test_documented_fixture) ... ok
+test_unequal_rates (test_example.TestTwoApproachesAgree.test_unequal_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK
+exit_code=0

@@ -1,0 +1,14 @@
+=== Direct implementation ===
+  Group A: rate=0.5, n=2
+  Group B: rate=0.5, n=4
+  Rate difference: 0.0
+  Note: Rate difference does not imply causation. Sample sizes differ — interpret with caution.
+
+=== Independent calculation (cross-check) ===
+  Rate A=0.5, n=2
+  Rate B=0.5, n=4
+  Rate difference: 0.0
+
+=== Empty group → undefined ===
+  Caught: An empty group has an undefined rate (not 0)
+
