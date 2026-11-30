@@ -201,3 +201,38 @@ In this lesson, you used Matplotlib and started working with Seaborn to show mor
 ## Assignment
 
 [Apply your skills](assignment.md)
+
+## Applied Lab: Explicit Half-Open Bin Edges (Mock / Local Adapter)
+
+This short extension illustrates how histograms partition numeric data into explicit half-open bins `[left, right)` with a right-inclusive final bin `[left, right]`, while reporting out-of-range values separately so total counts remain explicit. Unlike the full lesson above (which loads `../../data/birds.csv` in Pandas and renders Matplotlib/Seaborn charts and KDE curves), this lab uses a tiny in-memory fixture and **simulates** external data-source and plotting/histogram dependencies behind callable interfaces (`DataFeed` and `DistributionBackend`) using deterministic local adapters.
+
+- **Implementation:** [applied-labs/r39-t045/example.py](applied-labs/r39-t045/example.py)
+- **Tests:** [applied-labs/r39-t045/test_distributions.py](applied-labs/r39-t045/test_distributions.py)
+- **Prerequisite tools:** Python 3 (`python3`, standard library only; no model download, paid provider, GPU, or physical device required)
+- **Simulation / mock boundary:** `make_local_fixture_feed` and `local_histogram_adapter` are deterministic local mocks. They do **not** establish remote API transport/auth/rate limits, real CSV/`birds.csv` ingestion edge cases (`NaN`, malformed rows), Matplotlib/Seaborn figure rendering or KDE smoothing (`bw_adjust`), or cloud/hardware performance.
+
+### Exact Invocation
+
+Run from the repository root:
+
+```bash
+python3 3-Data-Visualization/10-visualization-distributions/applied-labs/r39-t045/example.py
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s 3-Data-Visualization/10-visualization-distributions/applied-labs/r39-t045 -p "test_*.py"
+```
+
+### Fixture and Expected Output
+
+- **Fixture:** `bins = [0, 10, 20]`, `values = [0, 9, 10, 20]`
+- **Expected output (from the deterministic local adapter):**
+  - `intervals`: `["[0, 10)", "[10, 20]"]`
+  - `counts`: `[2, 2]` (`0` and `9` fall in `[0, 10)`; `10` and `20` fall in `[10, 20]`)
+  - `in_range_count`: `4`
+  - `outside_range`: `[]` (`outside_count`: `0`, `below_range`: `[]`, `above_range`: `[]`)
+  - `total_count`: `4`
+  - `mode`: `"deterministic_local_adapter (mock/simulation for external data and plotting backend)"`
+
