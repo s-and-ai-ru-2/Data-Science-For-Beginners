@@ -299,3 +299,25 @@ In this lesson, you learned how to train, deploy and consume a model to predict 
 [Data Science project using Azure ML SDK](assignment.md)
 
 
+
+---
+
+## Applied Lab: Security-Scenario Rubric (R39-T051)
+
+> A boundary-case lesson extension that creates three fictional security scenarios
+> tied to this lesson and validates them against a structural rubric checker.
+>
+> **Scope:** Local Python fixtures only — no Azure subscription, model download
+> or paid provider required. Keyword-overlap heuristic is a simplification;
+> real security reviews require domain-expert judgement.
+>
+> See [applied-labs/r39-t051/README.md](applied-labs/r39-t051/README.md) for
+> invocation, fixture details and expected output.
+
+```bash
+# Run the demo
+python3 5-Data-Science-In-Cloud/19-Azure/applied-labs/r39-t051/example.py
+
+# Run the tests
+python3 -m unittest discover -s 5-Data-Science-In-Cloud/19-Azure/applied-labs/r39-t051 -p "test_*.py"
+```

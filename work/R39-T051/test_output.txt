@@ -1,0 +1,19 @@
+test_mixed_batch (test_example.TestBatchValidation.test_mixed_batch) ... ok
+test_each_field_individually_missing (test_example.TestBoundaryCases.test_each_field_individually_missing)
+Removing each required field one at a time must cause failure. ... ok
+test_smallest_valid (test_example.TestBoundaryCases.test_smallest_valid)
+Single-word values in all four fields — should pass. ... ok
+test_whitespace_only_field_treated_as_empty (test_example.TestBoundaryCases.test_whitespace_only_field_treated_as_empty) ... ok
+test_no_flags_when_control_related (test_example.TestCompleteScenario.test_no_flags_when_control_related) ... ok
+test_passes (test_example.TestCompleteScenario.test_passes) ... ok
+test_known_bad_scenario_does_not_pass (test_example.TestDeliberateWrongResult.test_known_bad_scenario_does_not_pass) ... ok
+test_error_mentions_asset (test_example.TestMissingAssetScenario.test_error_mentions_asset) ... ok
+test_fails (test_example.TestMissingAssetScenario.test_fails) ... ok
+test_flag_mentions_review (test_example.TestUnrelatedControlScenario.test_flag_mentions_review) ... ok
+test_flagged (test_example.TestUnrelatedControlScenario.test_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
+exit_code=0

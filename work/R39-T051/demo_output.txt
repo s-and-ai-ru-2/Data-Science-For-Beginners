@@ -1,0 +1,6 @@
+[PASS] Complete scenario
+[FAIL] Missing-asset scenario
+  ERROR: Missing or empty required field: 'asset'
+[PASS] Unrelated-control scenario
+  FLAG:  Control appears unrelated to the stated threat — flagged for human review
+
