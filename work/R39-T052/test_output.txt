@@ -1,0 +1,27 @@
+test_value_at_internal_boundary (test_example.TestBoundaryValues.test_value_at_internal_boundary)
+10 falls in [10,20] (the second bin), not [0,10). ... ok
+test_value_at_lower_edge (test_example.TestBoundaryValues.test_value_at_lower_edge)
+0 falls in [0,10). ... ok
+test_value_at_upper_edge (test_example.TestBoundaryValues.test_value_at_upper_edge)
+20 falls in [10,20] because the final bin is right-inclusive. ... ok
+test_value_just_below_internal_boundary (test_example.TestBoundaryValues.test_value_just_below_internal_boundary)
+9.999 falls in [0,10). ... ok
+test_all_valid_not_marked_missing (test_example.TestDeliberateWrongResult.test_all_valid_not_marked_missing) ... ok
+test_wrong_counts_detected (test_example.TestDeliberateWrongResult.test_wrong_counts_detected) ... ok
+test_counts (test_example.TestDocumentedFixture.test_counts) ... ok
+test_no_out_of_range (test_example.TestDocumentedFixture.test_no_out_of_range) ... ok
+test_empty_edges_raises (test_example.TestInvalidBinEdges.test_empty_edges_raises) ... ok
+test_non_ascending_raises (test_example.TestInvalidBinEdges.test_non_ascending_raises) ... ok
+test_single_edge_raises (test_example.TestInvalidBinEdges.test_single_edge_raises) ... ok
+test_error_messages_generated (test_example.TestMissingDataAndRecovery.test_error_messages_generated) ... ok
+test_none_counted_as_missing (test_example.TestMissingDataAndRecovery.test_none_counted_as_missing) ... ok
+test_valid_values_still_counted (test_example.TestMissingDataAndRecovery.test_valid_values_still_counted) ... ok
+test_above_range (test_example.TestOutOfRange.test_above_range) ... ok
+test_below_range (test_example.TestOutOfRange.test_below_range) ... ok
+test_mixed (test_example.TestOutOfRange.test_mixed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.000s
+
+OK
+exit_code=0

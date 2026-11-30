@@ -261,3 +261,25 @@ Probability and statistics is such a broad topic that it deserves its own course
 ## Credits
 
 This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)
+
+---
+
+## Applied Lab: Histogram Boundary Accounting (R39-T052)
+
+> A failure-and-recovery example extending this lesson with a histogram binning
+> function using half-open bins where the final bin is right-inclusive.
+>
+> **Scope:** Local Python fixtures only — standard library, no external
+> dependencies. Missing/invalid data is flagged and skipped; valid values after
+> errors are still counted correctly (recovery).
+>
+> See [applied-labs/r39-t052/README.md](applied-labs/r39-t052/README.md) for
+> invocation, fixture details and expected output.
+
+```bash
+# Run the demo
+python3 1-Introduction/04-stats-and-probability/applied-labs/r39-t052/example.py
+
+# Run the tests
+python3 -m unittest discover -s 1-Introduction/04-stats-and-probability/applied-labs/r39-t052 -p "test_*.py"
+```

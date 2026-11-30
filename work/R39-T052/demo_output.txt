@@ -1,0 +1,17 @@
+=== Normal case ===
+  bins [0,10,20], values [0,9,10,20]
+  counts:       [2, 2]
+  out_of_range: []
+
+=== Out-of-range values ===
+  bins [0,10,20], values [-5,0,10,25]
+  counts:       [1, 1]
+  out_of_range: [-5, 25]
+
+=== Invalid/missing data then recovery ===
+  bins [0,10,20], values [None,5,None,15]
+  counts:       [1, 1]
+  missing:      2
+  errors:       ['Missing value (None) encountered — skipped', 'Missing value (None) encountered — skipped']
+  (Recovery: valid values 5 and 15 were still counted)
+
