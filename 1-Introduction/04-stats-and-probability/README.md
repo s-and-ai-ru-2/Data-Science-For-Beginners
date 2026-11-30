@@ -258,6 +258,43 @@ Probability and statistics is such a broad topic that it deserves its own course
 
 [Small Diabetes Study](assignment.md)
 
+## Applied Lab: Explicit Half-Open Bin Counting (Local Simulation)
+
+This minimal local example connects histogram binning and interval probability notation (`P(t_1 <= X < t_2)`) from the lesson above to an explicit bin counter. Non-final bins are half-open `[b_i, b_{i+1})`, the final bin is right-inclusive `[b_{k-1}, b_k]`, and observations outside `[bins[0], bins[-1]]` are reported separately so `in_range_count + outside_count == total_count`.
+
+- **Implementation:** [applied-labs/r39-t041/example.py](applied-labs/r39-t041/example.py)
+- **Tests:** [applied-labs/r39-t041/test_bins.py](applied-labs/r39-t041/test_bins.py)
+- **Prerequisite tools:** Python 3 (`python3`, standard library only; no model download, paid provider, GPU, or physical device required)
+- **Simulation / scope boundary:** Runs locally on small in-memory fixtures (`local_in_memory_fixture`). Unlike the full lesson, it does **not** load the SOCR MLB dataset, plot histograms/box plots, integrate continuous PDFs, or run `scipy.stats.ttest_ind`.
+
+### Input/Output Mapping to Lesson Concepts
+
+- `values` -> Sample observations $x_1, \dots, x_n$ of a random variable $X$ (`Real-world Data`).
+- `bins` -> Ordered bin edges `[b_0, ..., b_k]` defining half-open intervals `[b_i, b_{i+1})` and a right-inclusive final bin `[b_{k-1}, b_k]` (`Probability Distribution` / `Histogram bins`).
+- `intervals` & `counts` -> Interval bounds and sample frequencies per bin (histogram bar heights).
+- `outside_range` (`below_range`, `above_range`, `outside_count`) -> Extreme/out-of-range values outside `[bins[0], bins[-1]]` reported separately.
+- `total_count` -> Total sample size $n = \text{in\_range\_count} + \text{outside\_count}$.
+
+### Exact Invocation
+
+Run from the repository root:
+
+```bash
+python3 1-Introduction/04-stats-and-probability/applied-labs/r39-t041/example.py
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s 1-Introduction/04-stats-and-probability/applied-labs/r39-t041 -p "test_*.py"
+```
+
+### Fixture and Expected Output
+
+- **Fixture:** `bins = [0, 10, 20]`, `values = [0, 9, 10, 20]`
+- **Expected output:** `intervals = ["[0, 10)", "[10, 20]"]`, `counts = [2, 2]`, `in_range_count = 4`, `outside_range = []`, `outside_count = 0`, `total_count = 4`.
+
+
 ## Credits
 
 This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)

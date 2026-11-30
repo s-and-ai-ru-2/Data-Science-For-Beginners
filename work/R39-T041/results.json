@@ -1,0 +1,238 @@
+{
+  "task_id": "R39-T041",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "total_checks": 9,
+  "failed_checks": [],
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "normal_canonical_fixture",
+      "category": "normal",
+      "inputs": {
+        "bins": [
+          0,
+          10,
+          20
+        ],
+        "values": [
+          0,
+          9,
+          10,
+          20
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "counts": [
+          2,
+          2
+        ],
+        "outside_range": [],
+        "total_count": 4
+      },
+      "actual": {
+        "returncode": 0,
+        "counts": [
+          2,
+          2
+        ],
+        "outside_range": [],
+        "total_count": 4
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_with_outside_range",
+      "category": "boundary",
+      "inputs": {
+        "bins": "0,10,20",
+        "values": "-1,0,10,20,21"
+      },
+      "expected": {
+        "returncode": 0,
+        "counts": [
+          1,
+          2
+        ],
+        "outside_range": [
+          -1,
+          21
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "counts": [
+          1,
+          2
+        ],
+        "outside_range": [
+          -1.0,
+          21.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_single_bin_inclusive",
+      "category": "boundary",
+      "inputs": {
+        "bins": "0,10",
+        "values": "0,5,10"
+      },
+      "expected": {
+        "returncode": 0,
+        "counts": [
+          3
+        ],
+        "outside_range": []
+      },
+      "actual": {
+        "returncode": 0,
+        "counts": [
+          3
+        ],
+        "outside_range": []
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_empty_values",
+      "category": "boundary",
+      "inputs": {
+        "bins": "0,10,20",
+        "values": ""
+      },
+      "expected": {
+        "returncode": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "outside_range": []
+      },
+      "actual": {
+        "returncode": 0,
+        "counts": [
+          0,
+          0
+        ],
+        "outside_range": []
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_non_increasing_bins",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--bins",
+          "10,10,20",
+          "--values",
+          "0,9,10,20"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Error: bins must be strictly increasing; got 10.0 after 10.0."
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_nan_value",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--bins",
+          "0,10,20",
+          "--values",
+          "0,nan,10,20"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Error: values[1] must contain finite numbers, got nan."
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_deliberate_wrong_expected_counts",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--bins",
+          "0,10,20",
+          "--values",
+          "0,9,10,20",
+          "--expected-counts",
+          "3,1"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Assertion failed: expected counts [3, 1], got [2, 2]"
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_discover",
+      "category": "test_suite",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "1-Introduction/04-stats-and-probability/applied-labs/r39-t041",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "expected": {
+        "returncode": 0,
+        "nonzero_test_count": true
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 7
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_nonzero_exit_on_deliberate_failure",
+      "category": "failure_framework",
+      "inputs": {
+        "asserted_wrong_counts": [
+          3,
+          1
+        ],
+        "actual_counts": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true,
+        "contains_FAILED": true
+      },
+      "actual": {
+        "returncode": 1,
+        "contains_FAILED": true,
+        "ran_1_test": true
+      },
+      "passed": true
+    }
+  ]
+}
