@@ -275,6 +275,40 @@ Whether you already have structured or unstructured data, using Python you can p
 
 [Perform more detailed data study for the challenges above](assignment.md)
 
+## Applied Lab: Train-Only Mean Imputation & Boundary Cases (Local Fixture)
+
+This lesson introduces missing values (`NaN`) and column means (`.mean()`). When splitting data into training and validation sets, computing `.mean()` across both splits or refitting on validation observations causes **data leakage**. This local example isolates `fit(train)` / `transform(validation)` separation on small in-memory fixtures without Pandas, CSV I/O, or model training (`deterministic_local_fixture` simulation).
+
+- **Implementation:** [applied-labs/r39-t042/example.py](applied-labs/r39-t042/example.py)
+- **Tests:** [applied-labs/r39-t042/test_imputer.py](applied-labs/r39-t042/test_imputer.py)
+- **Prerequisite tools:** Python 3 (`python3`, standard library only; no model download, paid provider, GPU, or physical device required)
+- **Boundary decision & simplification scope:**
+  - **Smallest valid vs. invalid training boundary:** Training requires `observed_count >= 1` (e.g., `[5]` yields mean `5.0`), whereas `observed_count == 0` (`[]`, `[None]`, `[None, None]`) is rejected with `ValueError` because $0/0$ is undefined.
+  - **Validation boundary:** Empty (`[]`) or all-missing (`[None, None]`) validation inputs are valid in `transform()` because `transform()` reuses the stored training mean without refitting.
+  - **Where simplifications stop:** Works on a 1D Python list of numbers/`None` rather than multi-column Pandas DataFrames, COVID/CORD-19 CSV ingestion, or trained models.
+
+### Exact Invocation
+
+Run from the repository root:
+
+```bash
+python3 2-Working-With-Data/07-python/applied-labs/r39-t042/example.py
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s 2-Working-With-Data/07-python/applied-labs/r39-t042 -p "test_*.py"
+```
+
+### Fixture and Expected Output
+
+- **Canonical case:** `train = [2, None, 4]`, `validation = [100, None]` -> `fitted_mean = 3.0`, `transformed_validation = [100.0, 3.0]` (not `[100.0, 100.0]`)
+- **Smallest valid case:** `train = [5]`, `validation = [None]` -> `fitted_mean = 5.0`, `transformed_validation = [5.0]`
+- **Boundary validation cases:** `train = [2, None, 4]` with `validation = [None, None]` -> `[3.0, 3.0]`; `validation = []` -> `[]`
+- **Invalid training cases:** `[None]`, `[None, None]`, `[]` -> rejected (`ValueError`)
+
+
 ## Credits
 
 This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)

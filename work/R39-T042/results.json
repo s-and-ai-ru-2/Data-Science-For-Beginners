@@ -1,0 +1,200 @@
+{
+  "task_id": "R39-T042",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "total_checks": 7,
+  "failed_checks": [],
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "normal_canonical_no_leakage",
+      "category": "normal",
+      "inputs": {
+        "args": [
+          "--train",
+          "2,None,4",
+          "--validation",
+          "100,None",
+          "--expected-mean",
+          "3",
+          "--expected-validation",
+          "100,3"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "fitted_mean": 3.0,
+        "transformed_validation": [
+          100.0,
+          3.0
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "fitted_mean": 3.0,
+        "transformed_validation": [
+          100.0,
+          3.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_smallest_valid_train",
+      "category": "boundary",
+      "inputs": {
+        "args": [
+          "--train",
+          "5",
+          "--validation",
+          "None",
+          "--expected-mean",
+          "5",
+          "--expected-validation",
+          "5"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "fitted_mean": 5.0,
+        "transformed_validation": [
+          5.0
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "fitted_mean": 5.0,
+        "transformed_validation": [
+          5.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_all_missing_validation",
+      "category": "boundary",
+      "inputs": {
+        "args": [
+          "--train",
+          "2,None,4",
+          "--validation",
+          "None,None",
+          "--expected-mean",
+          "3",
+          "--expected-validation",
+          "3,3"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "fitted_mean": 3.0,
+        "transformed_validation": [
+          3.0,
+          3.0
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "fitted_mean": 3.0,
+        "transformed_validation": [
+          3.0,
+          3.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_all_missing_train",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--train",
+          "None,None",
+          "--validation",
+          "100,None"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Error: Cannot fit mean: training input contains no non-missing observations."
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_deliberate_wrong_leaky_validation",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--train",
+          "2,None,4",
+          "--validation",
+          "100,None",
+          "--expected-validation",
+          "100,100"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Assertion failed: expected validation [100.0, 100.0], got [100.0, 3.0]"
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_discover",
+      "category": "test_suite",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "2-Working-With-Data/07-python/applied-labs/r39-t042",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "expected": {
+        "returncode": 0,
+        "nonzero_test_count": true
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 7
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_nonzero_exit_on_deliberate_failure",
+      "category": "failure_framework",
+      "inputs": {
+        "asserted_leaky_validation": [
+          100.0,
+          100.0
+        ],
+        "actual_validation": [
+          100.0,
+          3.0
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true,
+        "contains_FAILED": true
+      },
+      "actual": {
+        "returncode": 1,
+        "contains_FAILED": true,
+        "ran_1_test": true
+      },
+      "passed": true
+    }
+  ]
+}
