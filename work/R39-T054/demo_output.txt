@@ -1,0 +1,12 @@
+=== Parameterized query with state trace ===
+  Step 1 — table created: True
+  Step 2 — rows inserted: 3
+  Step 2 — all rows:      [('coffee', 'drink'), ('rice', 'food'), ('tea', 'drink')]
+  Step 3 — query param:   'drink'
+  Step 3 — results:       ['coffee', 'tea']
+  Invariant holds:        True
+
+=== Quote-containing category (SQL-injection safe) ===
+  Query category: "it's special"
+  Results: ['x']
+

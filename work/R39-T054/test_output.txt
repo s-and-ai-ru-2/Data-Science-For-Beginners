@@ -1,0 +1,20 @@
+test_string_interpolation_would_break (test_example.TestDeliberateWrongResult.test_string_interpolation_would_break)
+Demonstrates that parameterized queries handle special chars. ... ok
+test_wrong_order_detected (test_example.TestDeliberateWrongResult.test_wrong_order_detected)
+Results must be sorted by name; ['tea','coffee'] is wrong. ... ok
+test_drink_results (test_example.TestDocumentedFixture.test_drink_results) ... ok
+test_food_results (test_example.TestDocumentedFixture.test_food_results) ... ok
+test_nonexistent_category (test_example.TestDocumentedFixture.test_nonexistent_category) ... ok
+test_apostrophe_safe (test_example.TestQuoteContainingCategory.test_apostrophe_safe) ... ok
+test_double_quote_safe (test_example.TestQuoteContainingCategory.test_double_quote_safe) ... ok
+test_count_after_insert (test_example.TestRowCount.test_count_after_insert) ... ok
+test_incremental_insert (test_example.TestRowCount.test_incremental_insert) ... ok
+test_invariant_for_empty (test_example.TestStateTrace.test_invariant_for_empty) ... ok
+test_invariant_for_food (test_example.TestStateTrace.test_invariant_for_food) ... ok
+test_trace_steps (test_example.TestStateTrace.test_trace_steps) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+exit_code=0

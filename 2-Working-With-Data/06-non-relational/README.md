@@ -147,3 +147,26 @@ Try to run a few select queries to find the documents that have Microsoft in the
 ## Assignment
 
 [Soda Profits](assignment.md)
+
+---
+
+## Applied Lab: Parameterized Local Query (R39-T054)
+
+> An invariant-and-state-trace example extending this lesson. Creates an
+> in-memory SQLite items table and queries by category using parameterized
+> queries (not string interpolation).
+>
+> **Scope:** In-memory SQLite (standard library) — no external database server.
+> Intermediate state is recorded after each step and an invariant links that
+> state to the final output. Quote-containing categories remain literal data.
+>
+> See [applied-labs/r39-t054/README.md](applied-labs/r39-t054/README.md) for
+> invocation, fixture details and expected output.
+
+```bash
+# Run the demo
+python3 2-Working-With-Data/06-non-relational/applied-labs/r39-t054/example.py
+
+# Run the tests
+python3 -m unittest discover -s 2-Working-With-Data/06-non-relational/applied-labs/r39-t054 -p "test_*.py"
+```
