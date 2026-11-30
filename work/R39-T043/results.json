@@ -1,0 +1,217 @@
+{
+  "task_id": "R39-T043",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "total_checks": 7,
+  "failed_checks": [],
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "normal_default_comparison",
+      "category": "normal",
+      "inputs": {
+        "fixture": "DEFAULT_SCENARIOS (5 sequences)"
+      },
+      "expected": {
+        "returncode": 0,
+        "all_match": true,
+        "outcomes": {
+          "approved-once": [
+            "approved",
+            1,
+            false
+          ],
+          "denied-once": [
+            "denied",
+            0,
+            false
+          ],
+          "duplicate-approve-rejected": [
+            "approved",
+            1,
+            true
+          ],
+          "approve-after-deny-rejected": [
+            "denied",
+            0,
+            true
+          ],
+          "pending-no-decision": [
+            "pending",
+            0,
+            false
+          ]
+        }
+      },
+      "actual": {
+        "returncode": 0,
+        "all_match": true,
+        "outcomes": {
+          "approved-once": [
+            "approved",
+            1,
+            false
+          ],
+          "denied-once": [
+            "denied",
+            0,
+            false
+          ],
+          "duplicate-approve-rejected": [
+            "approved",
+            1,
+            true
+          ],
+          "approve-after-deny-rejected": [
+            "denied",
+            0,
+            true
+          ],
+          "pending-no-decision": [
+            "pending",
+            0,
+            false
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_pending_empty_decisions",
+      "category": "boundary",
+      "inputs": {
+        "args": [
+          "--decisions",
+          "",
+          "--sample-size",
+          "1",
+          "--expected-state",
+          "pending",
+          "--expected-calls",
+          "0"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "final_state": "pending",
+        "model_calls": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "final_state": "pending",
+        "model_calls": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary_deny_after_approve",
+      "category": "boundary",
+      "inputs": {
+        "args": [
+          "--decisions",
+          "approve,deny",
+          "--sample-size",
+          "1",
+          "--expected-state",
+          "approved",
+          "--expected-calls",
+          "1"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "final_state": "approved",
+        "model_calls": 1
+      },
+      "actual": {
+        "returncode": 0,
+        "final_state": "approved",
+        "model_calls": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_invalid_decision",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--decisions",
+          "invalid_action"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Error: Unsupported decision 'invalid_action'; expected one of ('approve', 'deny')."
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_deliberate_wrong_expected_calls",
+      "category": "failure",
+      "inputs": {
+        "args": [
+          "--decisions",
+          "approve,approve",
+          "--expected-calls",
+          "2"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "Assertion failed: expected calls 2, got 1"
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_discover",
+      "category": "test_suite",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t043",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "expected": {
+        "returncode": 0,
+        "nonzero_test_count": true
+      },
+      "actual": {
+        "returncode": 0,
+        "test_count": 8
+      },
+      "passed": true
+    },
+    {
+      "name": "unittest_nonzero_exit_on_deliberate_failure",
+      "category": "failure_framework",
+      "inputs": {
+        "asserted_wrong_model_calls": 2,
+        "actual_model_calls": 1
+      },
+      "expected": {
+        "returncode_nonzero": true,
+        "contains_FAILED": true
+      },
+      "actual": {
+        "returncode": 1,
+        "contains_FAILED": true,
+        "ran_1_test": true
+      },
+      "passed": true
+    }
+  ]
+}

@@ -42,3 +42,39 @@ All the topics in this lesson can help identify missing or inconsistent values, 
 ## Assignment
 
 [Exploring for answers](assignment.md)
+
+## Applied Lab: Client-Side Sampling Consent State Machine (Mock / Local Simulation)
+
+In the `Sampling and Querying` step of the data science lifecycle, accessing a sample for analysis requires clear data ownership and explicit client consent. This local lab models a server request for client-side model sampling as a three-state local state machine (`pending`, `approved`, `denied`) and compares the stateful implementation (`ClientSamplingRequest`) against an explicit expected-result table and stateless independent reference (`EXPECTED_OUTCOME_TABLE` / `independent_reference_eval`) on identical inputs.
+
+- **Implementation:** [applied-labs/r39-t043/example.py](applied-labs/r39-t043/example.py)
+- **Tests:** [applied-labs/r39-t043/test_consent_state_machine.py](applied-labs/r39-t043/test_consent_state_machine.py)
+- **Prerequisite tools:** Python 3 (`python3`, standard library only; no model download, paid provider, GPU, or physical device required)
+- **Simulation / mock boundary:** Model sampling is simulated by the deterministic local callable `local_model_stub`. Unlike production client-server sampling or Pandas EDA over the Kaggle email-spam CSV, this example does **not** perform real network/TLS transport, cryptographic consent signing, concurrent locking, or real trained-model inference.
+
+### Exact Invocation
+
+Run from the repository root:
+
+```bash
+python3 4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t043/example.py
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s 4-Data-Science-Lifecycle/15-analyzing/applied-labs/r39-t043 -p "test_*.py"
+```
+
+### Fixture and Expected Output
+
+- **Fixture (`DEFAULT_SCENARIOS`, `sample_size=2`):**
+  1. `approved-once` (`["approve"]`) -> `final_state="approved"`, `model_calls=1`, `duplicate_rejected=false`, `has_sample=true`
+  2. `denied-once` (`["deny"]`) -> `final_state="denied"`, `model_calls=0`, `duplicate_rejected=false`, `has_sample=false`
+  3. `duplicate-approve-rejected` (`["approve", "approve"]`) -> `final_state="approved"`, `model_calls=1`, `duplicate_rejected=true`, `has_sample=true`
+  4. `approve-after-deny-rejected` (`["deny", "approve"]`) -> `final_state="denied"`, `model_calls=0`, `duplicate_rejected=true`, `has_sample=false`
+  5. `pending-no-decision` (`[]`) -> `final_state="pending"`, `model_calls=0`, `duplicate_rejected=false`, `has_sample=false`
+- **Expected comparison output:**
+  - `all_match`: `true`, `mismatches`: `[]`, `total_scenarios`: `5`
+  - `mode`: `"deterministic_local_state_machine_mock (mock model_stub, no network/real model)"`
+
