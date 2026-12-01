@@ -278,3 +278,19 @@ Whether you already have structured or unstructured data, using Python you can p
 ## Credits
 
 This lesson has been authored with ♥️ by [Dmitry Soshnikov](http://soshnikov.com)
+
+## Applied Local Example (R39-T034): Leakage-Safe Mean Fit/Transform & State Trace
+
+For a runnable local demonstration separating `fit` on training observations from `transform` on validation observations, with step-by-step state tracing and invariant verification, see [applied-labs/r39-t034](applied-labs/r39-t034/README.md).
+
+- **Simulation notice**: Simulates 1D numeric `pandas.Series` missing-value imputation using Python standard-library lists (`None` as missing) rather than `pandas`/`numpy` or external CSV datasets, and makes no claims about model performance, hardware, or cloud services.
+- **Fixture**: Training `[2, None, 4]` (mean `3`), validation `[100, None]` (becomes `[100, 3]`, not `[100, 100]`); all-missing training `[None, None]` is rejected.
+- **Invocation**:
+  ```bash
+  python3 2-Working-With-Data/07-python/applied-labs/r39-t034/example.py
+  ```
+- **Expected output**: JSON containing `"train_mean": 3`, `"validation_output": [100, 3]`, and `"trace"` with steps `init`, `fit`, and `transform_validation`.
+- **Automated check**:
+  ```bash
+  python3 -m unittest discover -s 2-Working-With-Data/07-python/applied-labs/r39-t034 -p "test_*.py"
+  ```
