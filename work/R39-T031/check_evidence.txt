@@ -1,0 +1,67 @@
+{
+  "tool_versions": {
+    "python": "3.14.7",
+    "sqlite3_module": "3.50.4",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "commit": "4d2ac427"
+  },
+  "inputs_and_expected_vs_actual": {
+    "normal_drink": {
+      "expected": [
+        "coffee",
+        "tea"
+      ],
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/05-relational-databases/applied-labs/r39-t031/example.py",
+          "--category",
+          "drink"
+        ],
+        "returncode": 0,
+        "stdout": "coffee\ntea\n",
+        "stderr": ""
+      }
+    },
+    "boundary_quote_literal": {
+      "expected": [],
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/05-relational-databases/applied-labs/r39-t031/example.py",
+          "--category",
+          "drink' OR '1'='1"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "unittest_discover": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "2-Working-With-Data/05-relational-databases/applied-labs/r39-t031",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_cli_fresh_process_invocation (test_example.TestItemsParameterizedQuery.test_cli_fresh_process_invocation) ... ok\ntest_drink_category_returns_coffee_and_tea_in_name_order (test_example.TestItemsParameterizedQuery.test_drink_category_returns_coffee_and_tea_in_name_order) ... ok\ntest_food_category_returns_rice (test_example.TestItemsParameterizedQuery.test_food_category_returns_rice) ... ok\ntest_non_string_category_raises_type_error (test_example.TestItemsParameterizedQuery.test_non_string_category_raises_type_error) ... ok\ntest_quote_containing_query_remains_literal_data (test_example.TestItemsParameterizedQuery.test_quote_containing_query_remains_literal_data) ... ok\ntest_quote_containing_stored_category_matches_only_literal (test_example.TestItemsParameterizedQuery.test_quote_containing_stored_category_matches_only_literal) ... ok\ntest_unknown_category_boundary_returns_empty_list (test_example.TestItemsParameterizedQuery.test_unknown_category_boundary_returns_empty_list) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.028s\n\nOK\n"
+    },
+    "deliberate_failure_check": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "import sys; sys.path.insert(0, \"2-Working-With-Data/05-relational-databases/applied-labs/r39-t031\"); from example import create_items_db, query_items_by_category; c = create_items_db(); res = query_items_by_category(c, \"drink\"); assert res == [\"wrong\"], f\"Mismatch: {res}\""
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, \"2-Working-With-Data/05-relational-databases/applied-labs/r39-t031\"); from example import create_items_db, query_items_by_category; c = create_items_db(); res = query_items_by_category(c, \"drink\"); assert res == [\"wrong\"], f\"Mismatch: {res}\"\n                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^\nAssertionError: Mismatch: ['coffee', 'tea']\n"
+    }
+  }
+}
