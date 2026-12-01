@@ -203,3 +203,93 @@ This first lesson has given you some information about how to use Matplotlib to 
 ## Assignment
 
 [Lines, Scatters, and Bars](assignment.md)
+
+## Applied Lab: R39-T040 — Category Summary Scenario Assessment
+
+This local Python example illustrates the lesson's focus on visualizing
+quantities: category labels must align with their counts, and the displayed
+aggregate total must represent the same selected data. It uses a small
+fictional fixture rather than rendering a chart.
+
+[Open the applied example](applied-labs/r39-t040/example.py)
+and [open its automated checks](applied-labs/r39-t040/test_example.py).
+
+### Prerequisites and invocation
+
+Requires Python 3 standard library and a local repository checkout.
+No external packages, model downloads, paid provider, GPU or physical
+device are needed.
+
+From the repository root, run:
+
+    python3 3-Data-Visualization/09-visualization-quantities/applied-labs/r39-t040/example.py
+
+### Fixture and expected output
+
+Input rows:
+
+    A, A, B, C, C, C
+
+Expected full summary:
+
+    A=2
+    B=1
+    C=3
+    Total=6
+    Valid=True
+
+Expected filtered summary for A and B:
+
+    A=2
+    B=1
+    Total=3
+    Valid=True
+
+### Three applied questions
+
+**1. Predict an output**
+
+Question: What total should be displayed for the six input rows?
+
+Answer: 6.
+
+Rationale: A occurs twice, B once and C three times. Their counts sum
+to 2 + 1 + 3 = 6.
+
+Executable check: `test_predict_full_output` verifies the exact labels,
+counts and total.
+
+**2. Diagnose a failure**
+
+Question: What is wrong if the counts are [2, 1, 3] but the displayed
+total is 7?
+
+Answer: The aggregate total is inconsistent with the category counts.
+
+Rationale: The displayed total must equal the sum of the displayed counts,
+which is 6, not 7.
+
+Executable check: `test_diagnose_incorrect_total` verifies that the
+validation function rejects the inconsistent total.
+
+**3. Choose a boundary policy**
+
+Question: If category D is selected but does not occur in the input,
+should it be omitted or displayed with a zero count?
+
+Answer: This example chooses to display D with count 0.
+
+Rationale: Keeping the selected label visible makes the requested category
+selection explicit and keeps labels aligned with their values. The total
+still counts only the selected rows that actually occur.
+
+Executable check: `test_unknown_category_has_zero_count` verifies
+labels A and D, counts 2 and 0, and total 2.
+
+### Scope and limitations
+
+This is a local mock example using fixed fictional category data.
+It demonstrates category grouping, label/count alignment, filtering and
+aggregate consistency. It does not render a chart, measure visualization
+performance or user comprehension, or make claims about trained models,
+real hardware or cloud services.

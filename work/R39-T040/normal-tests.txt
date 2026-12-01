@@ -1,0 +1,13 @@
+test_diagnose_incorrect_total (test_example.TestCategorySummary) ... ok
+test_diagnose_missing_count (test_example.TestCategorySummary) ... ok
+test_empty_input (test_example.TestCategorySummary) ... ok
+test_invalid_empty_label_fails (test_example.TestCategorySummary) ... ok
+test_non_list_input_fails (test_example.TestCategorySummary) ... ok
+test_predict_filtered_output (test_example.TestCategorySummary) ... ok
+test_predict_full_output (test_example.TestCategorySummary) ... ok
+test_unknown_category_has_zero_count (test_example.TestCategorySummary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

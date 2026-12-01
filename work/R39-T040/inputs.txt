@@ -1,0 +1,4 @@
+Input rows: A, A, B, C, C, C
+Selected categories: A, B
+Boundary case: selected category D does not occur in input
+Failure case: counts [2, 1, 3] with incorrect total 7

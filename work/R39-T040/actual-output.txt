@@ -1,0 +1,12 @@
+Full category summary:
+A=2
+B=1
+C=3
+Total=6
+Valid=True
+
+Filtered category summary (A/B):
+A=2
+B=1
+Total=3
+Valid=True

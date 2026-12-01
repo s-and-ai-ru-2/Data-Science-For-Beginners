@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_wrong_total_is_detected (__main__.DeliberateFailureTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/test_r39_t040_failure.py", line 15, in test_wrong_total_is_detected
+    self.assertEqual(result["total"], 999)
+AssertionError: 3 != 999
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
