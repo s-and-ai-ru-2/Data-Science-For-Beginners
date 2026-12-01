@@ -1,0 +1,4 @@
+Group A: successes=1, n=2, rate=0.50
+Group B: successes=2, n=4, rate=0.50
+Group Empty: successes=0, n=0, rate=undefined
+Interpretation: Equal observed rates do not establish equal population outcomes or causation.

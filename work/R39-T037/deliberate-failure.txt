@@ -1,0 +1,36 @@
+test_empty_group_is_undefined (test_example.TestOutcomeSummary) ... FAIL
+test_exact_example_output (test_example.TestOutcomeSummary) ... FAIL
+test_group_a (test_example.TestOutcomeSummary) ... ok
+test_group_b (test_example.TestOutcomeSummary) ... ok
+test_invalid_outcome_is_rejected (test_example.TestOutcomeSummary) ... ok
+
+======================================================================
+FAIL: test_empty_group_is_undefined (test_example.TestOutcomeSummary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/gungeet.m26139/Downloads/Data-Science-For-Beginners-main/1-Introduction/02-ethics/applied-labs/r39-t037/test_example.py", line 25, in test_empty_group_is_undefined
+    self.assertIsNone(result["rate"])
+AssertionError: 0.0 is not None
+
+======================================================================
+FAIL: test_exact_example_output (test_example.TestOutcomeSummary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/gungeet.m26139/Downloads/Data-Science-For-Beginners-main/1-Introduction/02-ethics/applied-labs/r39-t037/test_example.py", line 37, in test_exact_example_output
+    self.assertEqual(
+AssertionError: 'Grou[103 chars]rate=0.00\nInterpretation: Equal observed rate[56 chars]n.\n' != 'Grou[103 chars]rate=undefined\nInterpretation: Equal observed[61 chars]n.\n'
+  Group A: successes=1, n=2, rate=0.50
+  Group B: successes=2, n=4, rate=0.50
+- Group Empty: successes=0, n=0, rate=0.00
+?                                     ^^^^
++ Group Empty: successes=0, n=0, rate=undefined
+?                                     ^^^^^^^^^
+  Interpretation: Equal observed rates do not establish equal population outcomes or causation.
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+FAILED (failures=2)
+
+Deliberate failure exit code: 1

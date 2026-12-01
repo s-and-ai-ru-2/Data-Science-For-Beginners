@@ -261,3 +261,50 @@ Courses and books help with understanding core ethics concepts and challenges, w
 # Assignment 
 
 [Write A Data Ethics Case Study](assignment.md)
+
+## Applied Lab: R39-T037 – Comparing Outcome Rates
+
+This local worked example demonstrates why outcome rates must be reported
+alongside their sample counts. It uses fictional binary outcomes:
+`1` means the outcome occurred and `0` means it did not.
+
+**Example:** [Outcome-rate example](applied-labs/r39-t037/example.py)
+
+### Input fixture
+
+| Group | Outcomes | Successes | Sample count (n) |
+|---|---|---:|---:|
+| A | [1, 0] | 1 | 2 |
+| B | [1, 1, 0, 0] | 2 | 4 |
+| Empty | [] | 0 | 0 |
+
+### Run the example
+
+From the repository root:
+
+`python3 1-Introduction/02-ethics/applied-labs/r39-t037/example.py`
+
+### Expected output
+
+```text
+Group A: successes=1, n=2, rate=0.50
+Group B: successes=2, n=4, rate=0.50
+Group Empty: successes=0, n=0, rate=undefined
+Interpretation: Equal observed rates do not establish equal population outcomes or causation.
+```
+
+An empty group has no denominator, so its rate is undefined rather than zero.
+Both non-empty groups have the same observed rate, but their sample counts
+differ. Counts help readers understand how much data each rate represents.
+
+### Run the regression tests
+
+`python3 -m unittest discover -s 1-Introduction/02-ethics/applied-labs/r39-t037 -p "test_*.py"`
+
+**Scope and limitations:** This is a simulation/mock using small, fictional,
+local fixtures and Python's standard library. It calculates descriptive
+proportions only. It does not establish statistical significance, explain
+uncertainty with confidence intervals, account for confounding variables,
+prove fairness, or identify causation. It makes no claim about real services,
+hardware, or trained models. Python 3 and a local repository checkout are
+the only prerequisites.

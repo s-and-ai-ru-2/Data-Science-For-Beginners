@@ -1,0 +1,10 @@
+test_empty_group_is_undefined (test_example.TestOutcomeSummary) ... ok
+test_exact_example_output (test_example.TestOutcomeSummary) ... ok
+test_group_a (test_example.TestOutcomeSummary) ... ok
+test_group_b (test_example.TestOutcomeSummary) ... ok
+test_invalid_outcome_is_rejected (test_example.TestOutcomeSummary) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
