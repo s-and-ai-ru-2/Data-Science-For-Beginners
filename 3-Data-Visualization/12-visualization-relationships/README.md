@@ -174,3 +174,24 @@ Line plots can be simple or quite complex. Do a bit of reading in the [Seaborn d
 ## Assignment
 
 [Dive into the beehive](assignment.md)
+
+## Applied Local Example (R39-T032): Category Summary & Total Alignment
+
+For a runnable local check of category grouping, label/count alignment, and filtered aggregate totals, see [applied-labs/r39-t032](applied-labs/r39-t032/README.md).
+
+- **Simulation notice**: Runs on synthetic in-memory category fixtures (`A,A,B,C,C,C`) rather than `honey.csv` or rendered Seaborn charts, and makes no claims about hardware, cloud services, or external datasets.
+- **Boundary rule**: A single non-empty row (`["A"]`) is the smallest valid case; empty or disjoint-filter slices yield `total=0`; blank or non-string labels fail explicitly.
+- **Invocations**:
+  ```bash
+  python3 3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py
+  python3 3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py --filter A,B
+  ```
+- **Expected output**:
+  ```text
+  A=2,B=1,C=3,total=6
+  A=2,B=1,total=3
+  ```
+- **Automated check**:
+  ```bash
+  python3 -m unittest discover -s 3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032 -p "test_*.py"
+  ```
