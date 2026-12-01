@@ -97,3 +97,24 @@ Sources:
 ## Assignment
 
 [Market Research](assignment.md)
+
+## Applied Local Example (R39-T033): Fictional Cloud Risk Rubric & Approach Comparison
+
+For a runnable local demonstration encoding three fictional cloud scenarios (`asset`, `threat`, `control`, `residual_risk`) and comparing a direct rubric evaluator against an independent expected-result table, see [applied-labs/r39-t033](applied-labs/r39-t033/README.md).
+
+- **Simulation & grading limit notice**: Uses synthetic in-memory fixtures rather than live Azure/AWS/GCP services; the checker only verifies structural completeness and threat-control keyword alignment, while **human review judges explanation quality**.
+- **Fixture**: `scenario_1_complete` (complete -> `PASS`), `scenario_2_missing_asset` (missing `asset` -> `FAIL`), `scenario_3_unrelated_control` (unrelated control -> `REVIEW`).
+- **Invocation**:
+  ```bash
+  python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033/example.py
+  ```
+- **Expected output**:
+  ```text
+  scenario_1_complete: direct=PASS table=PASS agree=True
+  scenario_2_missing_asset: direct=FAIL table=FAIL agree=True
+  scenario_3_unrelated_control: direct=REVIEW table=REVIEW agree=True
+  ```
+- **Automated check**:
+  ```bash
+  python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033 -p "test_*.py"
+  ```

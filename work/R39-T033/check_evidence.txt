@@ -1,0 +1,65 @@
+{
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "commit": "4d2ac427"
+  },
+  "inputs_and_expected_vs_actual": {
+    "normal_all_scenarios": {
+      "expected": [
+        "scenario_1_complete: direct=PASS table=PASS agree=True",
+        "scenario_2_missing_asset: direct=FAIL table=FAIL agree=True",
+        "scenario_3_unrelated_control: direct=REVIEW table=REVIEW agree=True"
+      ],
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033/example.py"
+        ],
+        "returncode": 0,
+        "stdout": "scenario_1_complete: direct=PASS table=PASS agree=True\nscenario_2_missing_asset: direct=FAIL table=FAIL agree=True\nscenario_3_unrelated_control: direct=REVIEW table=REVIEW agree=True\n",
+        "stderr": ""
+      }
+    },
+    "boundary_unknown_scenario_id": {
+      "expected_returncode": 2,
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033/example.py",
+          "--scenario-id",
+          "unknown_id"
+        ],
+        "returncode": 2,
+        "stdout": "ERROR: unknown scenario id unknown_id\n",
+        "stderr": ""
+      }
+    },
+    "unittest_discover": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_boundary_empty_mapping_fails_safely (test_example.TestCloudScenarioRubric.test_boundary_empty_mapping_fails_safely) ... ok\ntest_boundary_missing_residual_risk_fails_both_approaches (test_example.TestCloudScenarioRubric.test_boundary_missing_residual_risk_fails_both_approaches) ... ok\ntest_cli_fresh_process_unknown_id_exits_nonzero (test_example.TestCloudScenarioRubric.test_cli_fresh_process_unknown_id_exits_nonzero) ... ok\ntest_complete_scenario_passes (test_example.TestCloudScenarioRubric.test_complete_scenario_passes) ... ok\ntest_direct_and_table_agree_on_all_three_scenarios (test_example.TestCloudScenarioRubric.test_direct_and_table_agree_on_all_three_scenarios) ... ok\ntest_missing_asset_scenario_fails (test_example.TestCloudScenarioRubric.test_missing_asset_scenario_fails) ... ok\ntest_unrelated_control_flagged_for_review (test_example.TestCloudScenarioRubric.test_unrelated_control_flagged_for_review) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.050s\n\nOK\n"
+    },
+    "deliberate_failure_check": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "import sys; sys.path.insert(0, \"5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033\"); from example import FICTIONAL_SCENARIOS, evaluate_scenario_direct; res = evaluate_scenario_direct(FICTIONAL_SCENARIOS[1]); assert res.status == \"PASS\", f\"Expected deliberate failure, got {res.status}\""
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, \"5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t033\"); from example import FICTIONAL_SCENARIOS, evaluate_scenario_direct; res = evaluate_scenario_direct(FICTIONAL_SCENARIOS[1]); assert res.status == \"PASS\", f\"Expected deliberate failure, got {res.status}\"\n                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^\nAssertionError: Expected deliberate failure, got FAIL\n"
+    }
+  }
+}
