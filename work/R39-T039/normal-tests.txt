@@ -1,0 +1,11 @@
+test_empty_input (test_example.TestCategorySummary) ... ok
+test_filter_to_a_and_b (test_example.TestCategorySummary) ... ok
+test_full_summary (test_example.TestCategorySummary) ... ok
+test_invalid_row_fails (test_example.TestCategorySummary) ... ok
+test_non_list_input_fails (test_example.TestCategorySummary) ... ok
+test_unknown_category_has_zero_count (test_example.TestCategorySummary) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

@@ -1,0 +1,15 @@
+Full category summary:
+A=2
+B=1
+C=3
+Total=6
+
+Filtered category summary (A/B):
+A=2
+B=1
+Total=3
+
+Controlled configuration comparison:
+small (3 rows): rows=3, categories=2, total=3, correct=True
+medium (6 rows): rows=6, categories=3, total=6, correct=True
+filtered (3 rows): rows=3, categories=2, total=3, correct=True

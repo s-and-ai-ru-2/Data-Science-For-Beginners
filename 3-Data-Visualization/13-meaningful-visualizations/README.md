@@ -166,3 +166,62 @@ https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd
 ## Assignment
 
 [Build your own custom visualization](assignment.md)
+
+## Applied Lab: R39-T039 — Meaningful Category Summaries
+
+This local example demonstrates meaningful category visualization through
+grouping, label/count alignment and aggregate totals. It uses a small
+fictional dataset rather than a charting service.
+
+### Run the example
+
+Prerequisite: Python 3 standard library and a local repository checkout.
+No external packages, model downloads, GPU, paid provider or physical
+device are required.
+
+From the repository root:
+
+    python3 3-Data-Visualization/13-meaningful-visualizations/applied-labs/r39-t039/example.py
+
+### Example and expected output
+
+The fixture contains six rows:
+
+    A, A, B, C, C, C
+
+Expected full summary:
+
+    A=2
+    B=1
+    C=3
+    Total=6
+
+After filtering to A and B:
+
+    A=2
+    B=1
+    Total=3
+
+The example also compares three controlled configurations:
+a three-row input, a six-row input and a filtered three-row input.
+The comparison reports rows processed, displayed category count,
+total and whether the total matches the selected rows.
+
+### Automated tests
+
+Run from the repository root:
+
+    python3 -m unittest discover -s 3-Data-Visualization/13-meaningful-visualizations/applied-labs/r39-t039 -p "test_*.py"
+
+The tests check full summaries, filtering, empty input, unknown labels,
+invalid rows and invalid input types.
+
+### Scope and limitations
+
+This is a local mock evaluation using fixed fictional category data.
+Labels and counts are generated from the same selected rows, so the
+displayed total can be checked against those rows. The comparison shows
+the trade-off between input size and the number of categories to display;
+it does not measure real-world model accuracy or visualization performance.
+It does not connect to external services, hardware or trained models.
+

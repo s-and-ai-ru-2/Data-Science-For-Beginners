@@ -1,0 +1,3 @@
+Full input: A, A, B, C, C, C
+Filtered categories: A, B
+Controlled configurations: 3 rows, 6 rows, filtered 3 rows
