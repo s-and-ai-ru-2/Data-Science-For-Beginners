@@ -1,0 +1,67 @@
+{
+  "tool_versions": {
+    "python": "3.14.7",
+    "sqlite3_module": "3.50.4",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "commit": "4d2ac427"
+  },
+  "inputs_and_expected_vs_actual": {
+    "normal_drink": {
+      "expected": [
+        "coffee",
+        "tea"
+      ],
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/06-non-relational/applied-labs/r39-t035/example.py",
+          "--category",
+          "drink"
+        ],
+        "returncode": 0,
+        "stdout": "coffee\ntea\n",
+        "stderr": ""
+      }
+    },
+    "boundary_quote_literal": {
+      "expected": [],
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/06-non-relational/applied-labs/r39-t035/example.py",
+          "--category",
+          "drink' OR '1'='1"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "unittest_discover": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "2-Working-With-Data/06-non-relational/applied-labs/r39-t035",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_boundary_empty_category_and_non_string_failure (test_example.TestOfflineItemAdapter.test_boundary_empty_category_and_non_string_failure) ... ok\ntest_callable_interface_accepts_custom_stub_without_sqlite (test_example.TestOfflineItemAdapter.test_callable_interface_accepts_custom_stub_without_sqlite) ... ok\ntest_cli_fresh_process_invocation (test_example.TestOfflineItemAdapter.test_cli_fresh_process_invocation) ... ok\ntest_drink_category_returns_coffee_and_tea_in_name_order (test_example.TestOfflineItemAdapter.test_drink_category_returns_coffee_and_tea_in_name_order) ... ok\ntest_food_category_returns_rice (test_example.TestOfflineItemAdapter.test_food_category_returns_rice) ... ok\ntest_quote_containing_category_remains_literal_data (test_example.TestOfflineItemAdapter.test_quote_containing_category_remains_literal_data) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.026s\n\nOK\n"
+    },
+    "deliberate_failure_check": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "import sys; sys.path.insert(0, \"2-Working-With-Data/06-non-relational/applied-labs/r39-t035\"); from example import LocalSQLiteItemAdapter, fetch_items_by_category; a = LocalSQLiteItemAdapter(); res = fetch_items_by_category(\"drink\", a); a.close(); assert res == [\"tea\", \"coffee\"], f\"Expected deliberate failure, got {res}\""
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, \"2-Working-With-Data/06-non-relational/applied-labs/r39-t035\"); from example import LocalSQLiteItemAdapter, fetch_items_by_category; a = LocalSQLiteItemAdapter(); res = fetch_items_by_category(\"drink\", a); a.close(); assert res == [\"tea\", \"coffee\"], f\"Expected deliberate failure, got {res}\"\n                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Expected deliberate failure, got ['coffee', 'tea']\n"
+    }
+  }
+}

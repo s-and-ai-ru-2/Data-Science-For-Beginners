@@ -147,3 +147,23 @@ Try to run a few select queries to find the documents that have Microsoft in the
 ## Assignment
 
 [Soda Profits](assignment.md)
+
+## Applied Local Example (R39-T035): Offline Query Adapter & Parameter Binding
+
+For a runnable local example putting item querying behind a callable `CategoryQueryBackend` interface with a deterministic in-memory SQLite adapter (`LocalSQLiteItemAdapter`), see [applied-labs/r39-t035](applied-labs/r39-t035/README.md).
+
+- **Simulation / mock notice**: Replaces external Cosmos DB / NoSQL services with an offline `:memory:` SQLite adapter; it does not establish remote authentication, network latency, partition routing, RU/s throttling, or `_etag` concurrency.
+- **Fixture**: Rows `("tea", "drink")`, `("rice", "food")`, `("coffee", "drink")`.
+- **Invocation**:
+  ```bash
+  python3 2-Working-With-Data/06-non-relational/applied-labs/r39-t035/example.py --category drink
+  ```
+- **Expected output**:
+  ```text
+  coffee
+  tea
+  ```
+- **Automated check**:
+  ```bash
+  python3 -m unittest discover -s 2-Working-With-Data/06-non-relational/applied-labs/r39-t035 -p "test_*.py"
+  ```
