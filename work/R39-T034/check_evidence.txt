@@ -1,0 +1,89 @@
+{
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "commit": "4d2ac427"
+  },
+  "inputs_and_expected_vs_actual": {
+    "normal_train_2_none_4_val_100_none": {
+      "expected": {
+        "train_mean": 3,
+        "validation_output": [
+          100,
+          3
+        ]
+      },
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/07-python/applied-labs/r39-t034/example.py"
+        ],
+        "returncode": 0,
+        "stdout": "{\"train_mean\": 3, \"validation_output\": [100, 3], \"trace\": [{\"step\": \"init\", \"fitted\": false, \"train_mean\": null, \"train_non_missing_count\": 0, \"train_missing_count\": 0, \"imputed_positions\": [], \"output\": []}, {\"step\": \"fit\", \"fitted\": true, \"train_mean\": 3.0, \"train_non_missing_count\": 2, \"train_missing_count\": 1, \"imputed_positions\": [], \"output\": []}, {\"step\": \"transform_validation\", \"fitted\": true, \"train_mean\": 3.0, \"train_non_missing_count\": 2, \"train_missing_count\": 1, \"imputed_positions\": [1], \"output\": [100, 3]}]}\n",
+        "stderr": ""
+      }
+    },
+    "boundary_single_train_no_missing_val": {
+      "expected": {
+        "train_mean": 5,
+        "validation_output": [
+          10,
+          20
+        ]
+      },
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/07-python/applied-labs/r39-t034/example.py",
+          "--train",
+          "5",
+          "--validation",
+          "10,20"
+        ],
+        "returncode": 0,
+        "stdout": "{\"train_mean\": 5, \"validation_output\": [10, 20], \"trace\": [{\"step\": \"init\", \"fitted\": false, \"train_mean\": null, \"train_non_missing_count\": 0, \"train_missing_count\": 0, \"imputed_positions\": [], \"output\": []}, {\"step\": \"fit\", \"fitted\": true, \"train_mean\": 5.0, \"train_non_missing_count\": 1, \"train_missing_count\": 0, \"imputed_positions\": [], \"output\": []}, {\"step\": \"transform_validation\", \"fitted\": true, \"train_mean\": 5.0, \"train_non_missing_count\": 1, \"train_missing_count\": 0, \"imputed_positions\": [], \"output\": [10, 20]}]}\n",
+        "stderr": ""
+      }
+    },
+    "failure_all_missing_train_rejected": {
+      "expected_nonzero_exit": true,
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "2-Working-With-Data/07-python/applied-labs/r39-t034/example.py",
+          "--train",
+          "None,None"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/2-Working-With-Data/07-python/applied-labs/r39-t034/example.py\", line 203, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/2-Working-With-Data/07-python/applied-labs/r39-t034/example.py\", line 189, in main\n    imputer = LeakageSafeMeanImputer().fit(train_vals)\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/2-Working-With-Data/07-python/applied-labs/r39-t034/example.py\", line 70, in fit\n    raise ValueError(\"All-missing training input is rejected; cannot fit mean.\")\nValueError: All-missing training input is rejected; cannot fit mean.\n"
+      }
+    },
+    "unittest_discover": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "2-Working-With-Data/07-python/applied-labs/r39-t034",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_all_missing_and_empty_training_rejected (test_example.TestLeakageSafeMeanImputer.test_all_missing_and_empty_training_rejected) ... ok\ntest_boundary_no_missing_validation_and_single_train_value (test_example.TestLeakageSafeMeanImputer.test_boundary_no_missing_validation_and_single_train_value) ... ok\ntest_cli_fresh_process_normal_and_all_missing_failure (test_example.TestLeakageSafeMeanImputer.test_cli_fresh_process_normal_and_all_missing_failure) ... ok\ntest_intermediate_trace_records_init_fit_and_transform_states (test_example.TestLeakageSafeMeanImputer.test_intermediate_trace_records_init_fit_and_transform_states) ... ok\ntest_invariant_fails_on_refit_leakage_output (test_example.TestLeakageSafeMeanImputer.test_invariant_fails_on_refit_leakage_output) ... ok\ntest_normal_train_mean_three_applied_to_validation_without_refitting (test_example.TestLeakageSafeMeanImputer.test_normal_train_mean_three_applied_to_validation_without_refitting) ... ok\ntest_transform_before_fit_and_invalid_type_rejected (test_example.TestLeakageSafeMeanImputer.test_transform_before_fit_and_invalid_type_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.054s\n\nOK\n"
+    },
+    "deliberate_failure_check": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "import sys; sys.path.insert(0, \"2-Working-With-Data/07-python/applied-labs/r39-t034\"); from example import LeakageSafeMeanImputer; out = LeakageSafeMeanImputer().fit([2, None, 4]).transform([100, None]); assert out == [100, 100], f\"Expected deliberate failure, got {out}\""
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, \"2-Working-With-Data/07-python/applied-labs/r39-t034\"); from example import LeakageSafeMeanImputer; out = LeakageSafeMeanImputer().fit([2, None, 4]).transform([100, None]); assert out == [100, 100], f\"Expected deliberate failure, got {out}\"\n                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^\nAssertionError: Expected deliberate failure, got [100, 3]\n"
+    }
+  }
+}
