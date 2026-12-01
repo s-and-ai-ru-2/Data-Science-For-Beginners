@@ -1,0 +1,5 @@
+Workspace dataset: PASS
+Compute cluster: FAIL - Missing required field: asset
+Prediction endpoint: REVIEW - Control may not address the named threat category: endpoint
+Recovery: adding the missing asset and checking again
+Compute cluster after recovery: PASS

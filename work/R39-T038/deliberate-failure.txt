@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_wrong_expected_status_is_detected (__main__.DeliberateFailure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/r39_t038_deliberate_failure.py", line 7, in test_wrong_expected_status_is_detected
+    self.assertEqual(check_scenario(scenario)["status"], "FAIL")
+AssertionError: 'PASS' != 'FAIL'
+- PASS
++ FAIL
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

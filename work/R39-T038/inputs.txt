@@ -1,0 +1,4 @@
+Scenario 1: Complete workspace dataset scenario.
+Scenario 2: Compute cluster scenario with an intentionally missing asset.
+Scenario 3: Prediction endpoint scenario with an unrelated control.
+Recovery: Add the missing compute-cluster asset and check again.

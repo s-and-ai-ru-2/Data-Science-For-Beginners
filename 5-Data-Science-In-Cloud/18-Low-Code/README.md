@@ -337,3 +337,33 @@ You can go further into Low code/No code AutoML by reading this [documentation](
 ## Assignment
 
 [Low code/No code Data Science project on Azure ML](assignment.md)
+
+## Applied Lab: R39-T038 — Scenario Rubric Checker
+
+This local mock exercise extends the lesson's discussion of low-code cloud workflows, datasets, compute resources and deployed prediction endpoints.
+
+Three fictional scenarios are checked. Each must contain an asset, threat, control and residual risk. Missing information fails validation. A potentially unrelated control is flagged for human review.
+
+### Run the example
+
+Prerequisite: Python 3. No Azure account, cloud deployment, GPU or model download is required.
+
+From the repository root:
+
+    python3 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t038/example.py
+
+### Expected output
+
+    Workspace dataset: PASS
+    Compute cluster: FAIL - Missing required field: asset
+    Prediction endpoint: REVIEW - Control may not address the named threat category: endpoint
+    Recovery: adding the missing asset and checking again
+    Compute cluster after recovery: PASS
+
+### Run tests
+
+    python3 -m unittest discover -s 5-Data-Science-In-Cloud/18-Low-Code/applied-labs/r39-t038 -p "test_*.py"
+
+The checker uses a limited keyword rubric. It cannot prove that a control is effective or that a scenario is secure. Human review is necessary to judge the explanations.
+
+This is a local simulation using fictional data. It does not connect to Azure ML, inspect real permissions, assess actual endpoints or claim cloud deployment or trained-model performance.
