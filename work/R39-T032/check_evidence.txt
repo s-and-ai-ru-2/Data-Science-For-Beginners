@@ -1,0 +1,103 @@
+{
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "commit": "4d2ac427"
+  },
+  "inputs_and_expected_vs_actual": {
+    "normal_full": {
+      "expected": "A=2,B=1,C=3,total=6",
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py"
+        ],
+        "returncode": 0,
+        "stdout": "A=2,B=1,C=3,total=6\n",
+        "stderr": ""
+      }
+    },
+    "normal_filtered_ab": {
+      "expected": "A=2,B=1,total=3",
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py",
+          "--filter",
+          "A,B"
+        ],
+        "returncode": 0,
+        "stdout": "A=2,B=1,total=3\n",
+        "stderr": ""
+      }
+    },
+    "smallest_valid_single": {
+      "expected": "A=1,total=1",
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py",
+          "--rows",
+          "A"
+        ],
+        "returncode": 0,
+        "stdout": "A=1,total=1\n",
+        "stderr": ""
+      }
+    },
+    "boundary_empty_rows": {
+      "expected": "total=0",
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py",
+          "--rows",
+          ""
+        ],
+        "returncode": 0,
+        "stdout": "total=0\n",
+        "stderr": ""
+      }
+    },
+    "invalid_blank_row": {
+      "expected": "non-zero exit with ValueError",
+      "actual": {
+        "cmd": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py",
+          "--rows",
+          "A, "
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py\", line 109, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py\", line 103, in main\n    summary = summarize_categories(rows, allowed)\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py\", line 66, in summarize_categories\n    clean_rows = _validate_labels(rows, \"rows\")\n  File \"/Users/vaibhavjoshi/Desktop/S&AI/Data-Science-For-Beginners/3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032/example.py\", line 33, in _validate_labels\n    raise ValueError(f\"{field_name} entries must be non-empty non-whitespace strings\")\nValueError: rows entries must be non-empty non-whitespace strings\n"
+      }
+    },
+    "unittest_discover": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_alignment_mismatch_raises_value_error (test_example.TestCategorySummaryBoundary.test_alignment_mismatch_raises_value_error) ... ok\ntest_boundary_duplicate_filter_does_not_double_count (test_example.TestCategorySummaryBoundary.test_boundary_duplicate_filter_does_not_double_count) ... ok\ntest_boundary_empty_rows_and_disjoint_filter (test_example.TestCategorySummaryBoundary.test_boundary_empty_rows_and_disjoint_filter) ... ok\ntest_cli_fresh_process_normal_and_filtered (test_example.TestCategorySummaryBoundary.test_cli_fresh_process_normal_and_filtered) ... ok\ntest_filtered_ab_gives_total_three (test_example.TestCategorySummaryBoundary.test_filtered_ab_gives_total_three) ... ok\ntest_invalid_blank_or_non_string_rows_fail (test_example.TestCategorySummaryBoundary.test_invalid_blank_or_non_string_rows_fail) ... ok\ntest_normal_default_rows_aligned_summary (test_example.TestCategorySummaryBoundary.test_normal_default_rows_aligned_summary) ... ok\ntest_smallest_valid_single_row (test_example.TestCategorySummaryBoundary.test_smallest_valid_single_row) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.050s\n\nOK\n"
+    },
+    "deliberate_failure_check": {
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "import sys; sys.path.insert(0, \"3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032\"); from example import summarize_categories; s = summarize_categories([\"A\",\"A\",\"B\",\"C\",\"C\",\"C\"], [\"A\",\"B\"]); assert s.total == 6, f\"Expected deliberate failure, got total={s.total}\""
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys; sys.path.insert(0, \"3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t032\"); from example import summarize_categories; s = summarize_categories([\"A\",\"A\",\"B\",\"C\",\"C\",\"C\"], [\"A\",\"B\"]); assert s.total == 6, f\"Expected deliberate failure, got total={s.total}\"\n                                                                                                                                                                                                                                  ^^^^^^^^^^^^\nAssertionError: Expected deliberate failure, got total=3\n"
+    }
+  }
+}
