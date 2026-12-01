@@ -181,3 +181,42 @@ There are several resources available on [Microsoft Learn](https://docs.microsof
 ## Assignment
 
 [Displaying airport data](assignment.md)
+
+
+## Applied Lab: R39-T036 – SQLite Category Queries
+
+This lab demonstrates how to retrieve items from an in-memory SQLite database using parameterized SQL queries.
+
+**Example file:** [example.py](applied-labs/r39-t036/example.py)
+
+### Sample data
+
+| Name | Category |
+|---|---|
+| tea | drink |
+| rice | food |
+| coffee | drink |
+
+### Run the example
+
+```bash
+python3 2-Working-With-Data/05-relational-databases/applied-labs/r39-t036/example.py
+```
+
+### Expected output
+
+```text
+['coffee', 'tea']
+['rice']
+[]
+```
+
+The third result demonstrates that a category containing quotation marks is treated as literal data, not SQL code.
+
+### Run tests
+
+```bash
+python3 -m unittest discover -s 2-Working-With-Data/05-relational-databases/applied-labs/r39-t036 -p "test_*.py"
+```
+
+**Note:** This is a simulated example using an in-memory database and mock sample records. No external database is required.
