@@ -181,3 +181,23 @@ There are several resources available on [Microsoft Learn](https://docs.microsof
 ## Assignment
 
 [Displaying airport data](assignment.md)
+
+## Applied Local Example (R39-T031): Parameterized Queries & Ordering
+
+For a runnable local demonstration of schema creation, `WHERE` filtering with bound parameters (`?`), and `ORDER BY name ASC` result ordering, see [applied-labs/r39-t031](applied-labs/r39-t031/README.md).
+
+- **Simulation notice**: Runs against an in-memory SQLite (`:memory:`) database as a local simulation of a relational database server; it demonstrates single-table parameterized queries and does not cover multi-table joins or persistent/cloud database behavior.
+- **Fixture**: Rows `("tea", "drink")`, `("rice", "food")`, `("coffee", "drink")`.
+- **Invocation**:
+  ```bash
+  python3 2-Working-With-Data/05-relational-databases/applied-labs/r39-t031/example.py --category drink
+  ```
+- **Expected output**:
+  ```text
+  coffee
+  tea
+  ```
+- **Automated check**:
+  ```bash
+  python3 -m unittest discover -s 2-Working-With-Data/05-relational-databases/applied-labs/r39-t031 -p "test_*.py"
+  ```
